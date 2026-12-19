@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة اختبارات النسائية النظري | Gynecology Theory Quiz Hub</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #f1f5f9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    header h1 { font-size: 1.85rem; margin-bottom: 6px; }
+    header p { opacity: 0.95; font-size: 1rem; direction: ltr; }
+
+    .container {
+      max-width: 980px;
+      margin: 26px auto;
+      padding: 0 16px 52px;
+    }
+
+    .hub-intro {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      border-right: 5px solid var(--primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .student-panel {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .student-panel-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .student-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .save-status {
+      font-size: 0.82rem;
+      color: var(--correct);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .lec-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .lec-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.13);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .lec-card h3 { font-size: 1.15rem; margin-bottom: 4px; color: var(--text); }
+    .lec-en { font-size: 0.9rem; color: var(--accent); direction: ltr; text-align: left; margin-bottom: 10px; font-weight: 600; }
+    .lec-note { font-size: 0.82rem; color: #b45309; background: #fef3c7; padding: 6px 9px; border-radius: 8px; margin-bottom: 12px; }
+    .lec-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #475569; width: auto; padding: 9px 16px; }
+    .btn-secondary:hover { background: #334155; }
+    .btn-accent { background: var(--accent); width: auto; padding: 10px 20px; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      width: auto;
+      padding: 9px 18px;
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+
+    #quiz-view { display: none; }
+
+    .quiz-topbar {
+      background: var(--card-bg);
+      padding: 16px 20px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .student-banner {
+      display: none;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: var(--primary-dark);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .q-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .q-text-en { direction: ltr; text-align: left; font-weight: 600; font-size: 1.02rem; margin-bottom: 4px; color: #0f172a; }
+    .q-text-ar { direction: rtl; text-align: right; font-weight: 600; font-size: 1.02rem; margin-bottom: 14px; color: #1e293b; }
+
+    .options-list { display: grid; gap: 10px; }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #f8fafc;
+    }
+
+    .option-label:hover { border-color: var(--primary); background: #f0fdfa; }
+    .option-label input[type="radio"] { accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
+
+    .opt-text { width: 100%; display: flex; flex-direction: column; gap: 2px; }
+    .opt-en { direction: ltr; text-align: left; font-size: 0.94rem; color: #0f172a; }
+    .opt-ar { direction: rtl; text-align: right; font-size: 0.92rem; color: #334155; }
+
+    .option-label.selected { border-color: var(--primary); background: #ccfbf1; }
+    .option-label.correct-ans { border-color: var(--correct); background: var(--correct-bg); }
+    .option-label.wrong-ans { border-color: var(--wrong); background: var(--wrong-bg); }
+
+    .explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border-right: 4px solid var(--accent);
+      font-size: 0.92rem;
+    }
+    .explanation.show { display: block; }
+    .exp-en { direction: ltr; text-align: left; color: #0c4a6e; margin-bottom: 4px; font-weight: 500; }
+    .exp-ar { direction: rtl; text-align: right; color: #0f172a; }
+
+    .result-box {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 2px solid var(--primary);
+      break-inside: avoid;
+    }
+
+    .score-circle {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .score-circle span { font-size: 0.86rem; font-weight: 500; }
+
+    .result-meta {
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .warning-banner {
+      display: none;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .submit-area {
+      text-align: center;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media print {
+      body { background: #fff; }
+      header { box-shadow: none; padding: 16px; }
+      .quiz-topbar button, .result-box .btn-group, .submit-area, footer, .no-print { display: none !important; }
+      .quiz-topbar { position: static; box-shadow: none; border: 1px solid #cbd5e1; }
+      .q-card, .result-box { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>بوابة اختبارات مادة النسائية النظري</h1>
+  <p>Gynecology Theory Bilingual Interactive Quiz Hub</p>
+</header>
+
+<div class="container">
+  <!-- Main Hub View -->
+  <section id="hub-view">
+    <div class="hub-intro">
+      <div>
+        <strong>اختر المحاضرة لبدء الاختبار التفاعلي:</strong>
+        <div style="font-size:0.9rem;color:var(--muted);">
+          جميع الاختبارات ثنائية اللغة (إنجليزي + عربي)، بترتيب عشوائي للأسئلة والخيارات، مع تصحيح تلقائي فوري وشرح مختصر وطباعة PDF.
+        </div>
+      </div>
+      <div style="font-weight:700;color:var(--primary);">6 اختبارات جاهزة (150 سؤالاً)</div>
+    </div>
+
+    <!-- Optional Student Info Panel -->
+    <div class="student-panel">
+      <div class="student-panel-title">
+        <span>بيانات الطالب (اختياري — تُحفظ محلياً وتظهر في النتيجة والطباعة)</span>
+        <span class="save-status" id="save-status"></span>
+      </div>
+      <div class="student-fields">
+        <div class="field-group">
+          <label for="student-name">اسم الطالب / Student Name</label>
+          <input type="text" id="student-name" placeholder="مثال: سارة أحمد / Sara Ahmed" oninput="saveStudentInfo()" />
+        </div>
+        <div class="field-group">
+          <label for="student-section">الشعبة أو المجموعة / Section</label>
+          <input type="text" id="student-section" placeholder="مثال: شعبة A / Section A" oninput="saveStudentInfo()" />
+        </div>
+        <div class="field-group">
+          <button type="button" class="btn btn-secondary no-print" style="width:100%;" onclick="clearStudentInfo()">مسح البيانات</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="lecture-grid"></div>
+  </section>
+
+  <!-- Active Quiz View -->
+  <section id="quiz-view">
+    <div class="quiz-topbar">
+      <div class="topbar-row">
+        <div>
+          <h2 id="active-title" style="font-size:1.2rem;color:var(--primary);"></h2>
+          <div id="progress-text" style="font-size:0.88rem;color:var(--muted);"></div>
+        </div>
+        <button class="btn btn-secondary" onclick="goHome()">← العودة للبوابة</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="student-banner" id="student-banner"></div>
+
+    <div class="result-box" id="result-box">
+      <div class="score-circle">
+        <div id="score-num">0/25</div>
+        <span id="score-pct">0%</span>
+      </div>
+      <div class="result-meta" id="result-student-info"></div>
+      <h2 id="score-msg" style="margin-bottom:6px;"></h2>
+      <p id="score-detail" style="color:var(--muted);margin-bottom:16px;"></p>
+      <div class="btn-group" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="restartQuiz()">إعادة الاختبار بترتيب عشوائي</button>
+        <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
+        <button class="btn btn-secondary" onclick="goHome()">اختيار محاضرة أخرى</button>
+      </div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="submit-area" id="submit-area">
+      <div class="warning-banner" id="unanswered-warning"></div>
+      <button class="btn" style="max-width:300px;font-size:1.05rem;" onclick="submitQuiz()">تسليم الاختبار وعرض النتيجة</button>
+    </div>
+  </section>
+</div>
+
+<footer>
+  بوابة اختبارات تفاعلية شاملة - ملف HTML واحد متكامل يعمل دون إنترنت في Google Chrome
+</footer>
+
+<script>
+const STORAGE_KEY = "gynecology_quiz_student_info_v1";
+
+const lecturesData = [
+  {
+    id: 1,
+    badge: "المحاضرة 1 | Lec 1",
+    titleAr: "تشريح ووظائف الجهاز التناسلي",
+    titleEn: "Anatomy & Physiology of the Reproductive System",
+    note: "تم استبعاد فقرة الأعضاء التناسلية الذكرية الخارجية والداخلية بالكامل.",
+    questions: [
+      {
+        qEn: "When is the sex of an individual determined?",
+        qAr: "متى يتم تحديد جنس الفرد؟",
+        options: [
+          { en: "At the moment of conception", ar: "لحظة الإخصاب", c: true },
+          { en: "At week 5 of intrauterine life", ar: "في الأسبوع الخامس داخل الرحم", c: false },
+          { en: "At puberty", ar: "عند سن البلوغ", c: false },
+          { en: "During birth", ar: "أثناء الولادة", c: false }
+        ],
+        expEn: "The sex of an individual is determined at conception by the chromosome information from the ovum and sperm.",
+        expAr: "يتحدد جنس الفرد لحظة الإخصاب بناءً على المعلومات الكروموسومية من البويضة والحيوان المنوي."
+      },
+      {
+        qEn: "At approximately which week of intrauterine life do the gonads appear?",
+        qAr: "في أي أسبوع تقريباً من الحياة داخل الرحم تتكون الغدد التناسلية؟",
+        options: [
+          { en: "Week 5", ar: "الأسبوع الخامس", c: true },
+          { en: "Week 12", ar: "الأسبوع الثاني عشر", c: false },
+          { en: "Week 20", ar: "الأسبوع العشرون", c: false },
+          { en: "Week 2", ar: "الأسبوع الثاني", c: false }
+        ],
+        expEn: "A gonad produces reproductive cells and appears at approximately week 5 of intrauterine life.",
+        expAr: "الغدة التناسلية تنتج الخلايا اللازمة للتكاثر وتظهر في حوالي الأسبوع الخامس من الحياة داخل الرحم."
+      },
+      {
+        qEn: "Which age range represents the onset of puberty in girls according to the lecture?",
+        qAr: "ما الفئة العمرية التي تمثل بداية سن البلوغ لدى الفتيات وفقاً للمحاضرة؟",
+        options: [
+          { en: "9 to 12 years", ar: "من 9 إلى 12 عاماً", c: true },
+          { en: "12 to 14 years", ar: "من 12 إلى 14 عاماً", c: false },
+          { en: "6 to 8 years", ar: "من 6 إلى 8 أعوام", c: false },
+          { en: "15 to 18 years", ar: "من 15 إلى 18 عاماً", c: false }
+        ],
+        expEn: "Girls begin dramatic development and maturation of reproductive organs between 9 and 12 years.",
+        expAr: "تشهد الفتيات نمواً ونضجاً ملحوظاً لأعضائهن التناسلية بين عمر 9 إلى 12 عاماً."
+      },
+      {
+        qEn: "Which hormone is responsible for muscular development and increased sebaceous gland secretions causing acne?",
+        qAr: "أي هرمون مسؤول عن نمو العضلات وزيادة إفراز الغدد الدهنية التي تسبب حب الشباب؟",
+        options: [
+          { en: "Androgenic hormones (testosterone)", ar: "هرمونات الأندروجين (التستوستيرون)", c: true },
+          { en: "Progesterone", ar: "البروجسترون", c: false },
+          { en: "Prolactin", ar: "البرولاكتين", c: false },
+          { en: "Oxytocin", ar: "الأوكسيتوسين", c: false }
+        ],
+        expEn: "Androgens cause muscular development, physical growth, and typical acne in both boys and girls.",
+        expAr: "هرمونات الأندروجين (التستوستيرون) مسؤولة عن نمو العضلات وزيادة إفراز الغدد الدهنية المسببة لحب الشباب."
+      },
+      {
+        qEn: "In females, androgenic hormones are produced by the:",
+        qAr: "عند الإناث، تُنتج هرمونات الأندروجين من:",
+        options: [
+          { en: "Adrenal cortex", ar: "قشرة الغدة الكظرية", c: true },
+          { en: "Uterus", ar: "الرحم", c: false },
+          { en: "Fallopian tubes", ar: "قناتي فالوب", c: false },
+          { en: "Anterior pituitary", ar: "الفص الأمامي للغدة النخامية", c: false }
+        ],
+        expEn: "In females, androgenic hormones are produced by the adrenal cortex.",
+        expAr: "عند الإناث، تُفرز هرمونات الأندروجين من قشرة الغدة الكظرية."
+      },
+      {
+        qEn: "Which hormone triggers ovarian follicles at puberty to excrete high levels of estrogen?",
+        qAr: "أي هرمون يحفز حويصلات المبيض عند البلوغ لإفراز مستوى عالٍ من الإستروجين؟",
+        options: [
+          { en: "FSH", ar: "الهرمون المنبه للجريبات (FSH)", c: true },
+          { en: "Oxytocin", ar: "الأوكسيتوسين", c: false },
+          { en: "Prolactin", ar: "البرولاكتين", c: false },
+          { en: "Progesterone", ar: "البروجسترون", c: false }
+        ],
+        expEn: "When triggered at puberty by FSH, ovarian follicles begin to excrete a high level of estrogen.",
+        expAr: "عند تحفيز حويصلات المبيض بواسطة هرمون FSH عند البلوغ، تبدأ بإفراز مستوى عالٍ من الإستروجين."
+      },
+      {
+        qEn: "Which of the following is a secondary sex characteristic in girls?",
+        qAr: "أي مما يلي يُعد من الخصائص الجنسية الثانوية لدى الفتيات؟",
+        options: [
+          { en: "Increase in the transverse diameter of the pelvis", ar: "زيادة القطر العرضي للحوض", c: true },
+          { en: "Spermatogenesis", ar: "تكوين الحيوانات المنوية", c: false },
+          { en: "Growth of facial hair", ar: "نمو شعر الوجه", c: false },
+          { en: "Penile growth", ar: "نمو القضيب", c: false }
+        ],
+        expEn: "Increase in the transverse diameter of the pelvis is one of the secondary sex characteristics in girls.",
+        expAr: "زيادة القطر العرضي للحوض من الخصائص الجنسية الثانوية لدى الفتيات."
+      },
+      {
+        qEn: "Which of the following is part of the female external genitalia?",
+        qAr: "أي مما يلي يُعد من الأعضاء التناسلية الأنثوية الخارجية؟",
+        options: [
+          { en: "Mons pubis", ar: "مونس العانة", c: true },
+          { en: "Uterus", ar: "الرحم", c: false },
+          { en: "Ovary", ar: "المبيض", c: false },
+          { en: "Fallopian tube", ar: "قناة فالوب", c: false }
+        ],
+        expEn: "External female genitalia include vulva, mons pubis, labia majora/minora, clitoris, vestibule, urethra, hymen, and perineum.",
+        expAr: "الأعضاء الخارجية تشمل الفرج، ومونس العانة، والشفرين، والبظر، والدهليز، ومجرى البول، وغشاء البكارة، والعجان."
+      },
+      {
+        qEn: "What is the approximate weight of the non-pregnant uterus?",
+        qAr: "ما الوزن التقريبي للرحم غير الحامل؟",
+        options: [
+          { en: "75 g", ar: "75 غراماً", c: true },
+          { en: "907 g", ar: "907 غرامات", c: false },
+          { en: "250 g", ar: "250 غراماً", c: false },
+          { en: "150 g", ar: "150 غراماً", c: false }
+        ],
+        expEn: "The non-pregnant uterus weighs approximately 75 g and increases to about 907 g during pregnancy.",
+        expAr: "يبلغ وزن الرحم غير الحامل حوالي 75 غراماً ويزداد إلى حوالي 907 غرامات خلال الحمل."
+      },
+      {
+        qEn: "What are the three layers of the uterus?",
+        qAr: "ما الطبقات الثلاث المكونة للرحم؟",
+        options: [
+          { en: "Perimetrium, myometrium, endometrium", ar: "الغشاء المحيط، العضلة الرحمية، بطانة الرحم", c: true },
+          { en: "Epidermis, dermis, hypodermis", ar: "البشرة، الأدمة، تحت الجلد", c: false },
+          { en: "Mucosa, submucosa, adventitia", ar: "مخاطية، تحت مخاطية، خارجية", c: false },
+          { en: "Cortex, medulla, capsule", ar: "القشرة، اللب، المحفظة", c: false }
+        ],
+        expEn: "The uterus consists of three layers: perimetrium, myometrium, and endometrium.",
+        expAr: "يتكون الرحم من ثلاث طبقات: الغشاء المحيط بالرحم، والعضلة الرحمية، وبطانة الرحم."
+      },
+      {
+        qEn: "What is the approximate length of each fallopian tube?",
+        qAr: "ما الطول التقريبي لكل قناة فالوب؟",
+        options: [
+          { en: "10 cm", ar: "10 سم", c: true },
+          { en: "25 cm", ar: "25 سم", c: false },
+          { en: "2 cm", ar: "2 سم", c: false },
+          { en: "40 cm", ar: "40 سم", c: false }
+        ],
+        expEn: "The fallopian tubes are small, narrow, and approximately 10 cm long.",
+        expAr: "قناتا فالوب صغيرتان وضيقتان ويبلغ طول كل منهما حوالي 10 سم."
+      },
+      {
+        qEn: "Which organ is the normal site of fertilization?",
+        qAr: "أي عضو يُعد الموقع الطبيعي لحدوث الإخصاب؟",
+        options: [
+          { en: "Fallopian tube", ar: "قناة فالوب", c: true },
+          { en: "Cervix", ar: "عنق الرحم", c: false },
+          { en: "Vagina", ar: "المهبل", c: false },
+          { en: "Ovary", ar: "المبيض", c: false }
+        ],
+        expEn: "One of the main functions of the fallopian tube is serving as the site of fertilization.",
+        expAr: "من أهم وظائف قناة فالوب أنها موقع الإخصاب حيث يلتقي الحيوان المنوي بالبويضة."
+      },
+      {
+        qEn: "Which function belongs to the mucosal lining of the cervix?",
+        qAr: "أي من الوظائف التالية تخص الغشاء المخاطي المبطن لعنق الرحم؟",
+        options: [
+          { en: "Producing a mucous plug during pregnancy", ar: "تكوين سدادة مخاطية أثناء الحمل", c: true },
+          { en: "Producing ova", ar: "إنتاج البويضات", c: false },
+          { en: "Secreting prolactin", ar: "إفراز هرمون البرولاكتين", c: false },
+          { en: "Sloughing off endometrium", ar: "انسلاخ بطانة الرحم", c: false }
+        ],
+        expEn: "Cervical mucosa lubricates the vagina, acts as a bacteriostatic agent, and forms a mucous plug during pregnancy.",
+        expAr: "يعمل الغشاء المخاطي لعنق الرحم على ترطيب المهبل، ومكافحة البكتيريا، وتكوين سدادة مخاطية أثناء الحمل."
+      },
+      {
+        qEn: "Which hormone prepares and maintains the lining of the uterus for implantation?",
+        qAr: "أي هرمون يهيئ بطانة الرحم ويحافظ عليها من أجل انغراس البويضة؟",
+        options: [
+          { en: "Progesterone", ar: "البروجسترون", c: true },
+          { en: "Testosterone", ar: "التستوستيرون", c: false },
+          { en: "Oxytocin", ar: "الأوكسيتوسين", c: false },
+          { en: "Prolactin", ar: "البرولاكتين", c: false }
+        ],
+        expEn: "Progesterone prepares and maintains the uterine lining for implantation of the fertilized ovum.",
+        expAr: "البروجسترون مسؤول عن تهيئة بطانة الرحم والحفاظ عليها لانغراس البويضة."
+      },
+      {
+        qEn: "What is the average length of the normal menstrual cycle?",
+        qAr: "ما متوسط طول الدورة الشهرية الطبيعية؟",
+        options: [
+          { en: "28 days", ar: "28 يوماً", c: true },
+          { en: "14 days", ar: "14 يوماً", c: false },
+          { en: "40 days", ar: "40 يوماً", c: false },
+          { en: "7 days", ar: "7 أيام", c: false }
+        ],
+        expEn: "The average length of the female reproductive cycle is 28 days.",
+        expAr: "يبلغ متوسط مدة الدورة الشهرية 28 يوماً."
+      },
+      {
+        qEn: "Which hormone is secreted by the hypothalamus to stimulate the anterior pituitary?",
+        qAr: "أي هرمون يفرزه تحت المهاد (Hypothalamus) لتحفيز الغدة النخامية الأمامية؟",
+        options: [
+          { en: "GnRH", ar: "الهرمون المطلق لموجهة الغدد التناسلية (GnRH)", c: true },
+          { en: "FSH", ar: "FSH", c: false },
+          { en: "Estrogen", ar: "الإستروجين", c: false },
+          { en: "Oxytocin", ar: "الأوكسيتوسين", c: false }
+        ],
+        expEn: "The hypothalamus secretes GnRH, which stimulates the anterior pituitary to release FSH and LH.",
+        expAr: "يفرز تحت المهاد هرمون GnRH الذي يحفز الغدة النخامية الأمامية لإفراز FSH وLH."
+      },
+      {
+        qEn: "During days 12–14 of the menstrual cycle, what type of feedback occurs?",
+        qAr: "خلال اليومين 12-14 من الدورة الشهرية، أي نوع من التغذية الراجعة يحدث؟",
+        options: [
+          { en: "Positive feedback", ar: "تغذية راجعة إيجابية", c: true },
+          { en: "Negative feedback", ar: "تغذية راجعة سلبية", c: false },
+          { en: "No feedback", ar: "لا توجد تغذية راجعة", c: false },
+          { en: "Inhibitory shutdown", ar: "تثبيط كامل", c: false }
+        ],
+        expEn: "Positive feedback occurs around days 12–14, whereas negative feedback dominates most of the cycle.",
+        expAr: "تحدث التغذية الراجعة الإيجابية في اليومين 12-14، بينما تسود السلبية معظم الدورة."
+      },
+      {
+        qEn: "Which hormone is responsible for milk production in the breast?",
+        qAr: "أي هرمون مسؤول عن إنتاج الحليب في الثدي؟",
+        options: [
+          { en: "Prolactin", ar: "البرولاكتين", c: true },
+          { en: "Oxytocin", ar: "الأوكسيتوسين", c: false },
+          { en: "LH", ar: "الهرمون الملوتن (LH)", c: false },
+          { en: "Androgen", ar: "الأندروجين", c: false }
+        ],
+        expEn: "Prolactin hormone controls milk production, while oxytocin controls milk ejection.",
+        expAr: "هرمون البرولاكتين يُنتج الحليب، بينما هرمون الأوكسيتوسين يُدر الحليب."
+      },
+      {
+        qEn: "Which hormone is responsible for milk ejection during lactation?",
+        qAr: "أي هرمون مسؤول عن إدرار (قذف) الحليب أثناء الرضاعة؟",
+        options: [
+          { en: "Oxytocin", ar: "الأوكسيتوسين", c: true },
+          { en: "Prolactin", ar: "البرولاكتين", c: false },
+          { en: "Estrogen", ar: "الإستروجين", c: false },
+          { en: "Progesterone", ar: "البروجسترون", c: false }
+        ],
+        expEn: "Oxytocin hormone triggers milk ejection from the mammary ducts.",
+        expAr: "هرمون الأوكسيتوسين هو المسؤول عن إدرار الحليب أثناء عملية الإرضاع."
+      },
+      {
+        qEn: "Which of the following is NOT one of the three stated purposes of the vagina?",
+        qAr: "أي مما يلي ليس من الوظائف الثلاث المذكورة للمهبل؟",
+        options: [
+          { en: "Site of fertilization", ar: "موقع حدوث الإخصاب", c: true },
+          { en: "Receives penis and semen", ar: "استقبال القضيب والسائل المنوي", c: false },
+          { en: "Pathway for childbirth", ar: "مسار لمرور الطفل أثناء الولادة", c: false },
+          { en: "Route for menstrual blood", ar: "مسار لخروج دم الحيض", c: false }
+        ],
+        expEn: "Fertilization occurs in the fallopian tube, not in the vagina.",
+        expAr: "يحدث الإخصاب في قناة فالوب وليس في المهبل."
+      },
+      {
+        qEn: "What are the two main functions of the ovaries?",
+        qAr: "ما الوظيفتان الرئيسيتان للمبيضين؟",
+        options: [
+          { en: "Ovulation and secretion of estrogen & progesterone", ar: "الإباضة وإفراز الإستروجين والبروجسترون", c: true },
+          { en: "Milk production and uterine contraction", ar: "إنتاج الحليب وانقباض الرحم", c: false },
+          { en: "Fertilization and implantation", ar: "الإخصاب والانغراس", c: false },
+          { en: "Lubrication and mucous plug formation", ar: "الترطيب وتكوين السدادة المخاطية", c: false }
+        ],
+        expEn: "Ovaries develop and release the ovum (ovulation) and secrete estrogen and progesterone.",
+        expAr: "وظائف المبيضين هي نمو البويضة وإطلاقها (الإباضة) وإفراز هرموني الإستروجين والبروجسترون."
+      },
+      {
+        qEn: "Which tissue is NOT listed as a component of the breast?",
+        qAr: "أي نسيج غير مذكور ضمن مكونات الثدي في المحاضرة؟",
+        options: [
+          { en: "Cartilage tissue", ar: "النسيج الغضروفي", c: true },
+          { en: "Glandular tissue", ar: "النسيج الغدي", c: false },
+          { en: "Connective tissue", ar: "النسيج الضام", c: false },
+          { en: "Adipose tissue", ar: "النسيج الدهني", c: false }
+        ],
+        expEn: "The breast is composed of glandular, ductal, connective, and adipose tissue.",
+        expAr: "يتكون الثدي من أنسجة غدية، وقنوات، ونسيج ضام، ونسيج دهني."
+      },
+      {
+        qEn: "What happens during the menstruation function of the uterus?",
+        qAr: "ماذا يحدث أثناء وظيفة الحيض في الرحم؟",
+        options: [
+          { en: "The uterus sloughs off the endometrium", ar: "ينسلخ الرحم عن بطانته (بطانة الرحم)", c: true },
+          { en: "The cervix closes with a plug", ar: "يُغلق عنق الرحم بسدادة", c: false },
+          { en: "The fallopian tube releases an ovum", ar: "تطلق قناة فالوب البويضة", c: false },
+          { en: "The breast secretes colostrum", ar: "يفرز الثدي اللبأ", c: false }
+        ],
+        expEn: "During menstruation, the uterus sloughs off its inner lining (endometrium).",
+        expAr: "أثناء الحيض، تنسلخ بطانة الرحم وتخرج على شكل نزيف."
+      },
+      {
+        qEn: "What is the approximate weight of the uterus during pregnancy?",
+        qAr: "ما الوزن التقريبي للرحم خلال فترة الحمل؟",
+        options: [
+          { en: "907 g", ar: "907 غرامات", c: true },
+          { en: "75 g", ar: "75 غراماً", c: false },
+          { en: "300 g", ar: "300 غرام", c: false },
+          { en: "500 g", ar: "500 غرام", c: false }
+        ],
+        expEn: "During pregnancy, the uterus stretches and increases to approximately 907 g.",
+        expAr: "يتمدد الرحم ويزداد وزنه خلال الحمل إلى حوالي 907 غرامات."
+      },
+      {
+        qEn: "Which of the following is the main purpose of the menstrual cycle?",
+        qAr: "ما الهدف الرئيسي من الدورة الشهرية؟",
+        options: [
+          { en: "To bring an ovum to maturity and renew uterine tissues", ar: "إنضاج البويضة وتجديد أنسجة الرحم", c: true },
+          { en: "To produce milk", ar: "إنتاج الحليب", c: false },
+          { en: "To lower body temperature permanently", ar: "خفض حرارة الجسم بشكل دائم", c: false },
+          { en: "To stimulate acne", ar: "تحفيز حب الشباب", c: false }
+        ],
+        expEn: "The cycle prepares an ovum to maturity and renews uterine tissues for potential pregnancy.",
+        expAr: "تهدف الدورة الشهرية إلى إنضاج البويضة وتجديد أنسجة الرحم."
+      }
+    ]
+  },
+  {
+    id: 2,
+    badge: "المحاضرة 2 | Lec 2",
+    titleAr: "الحيض واضطراباته",
+    titleEn: "Menstruation & Menstrual Disorders",
+    note: "",
+    questions: [
+      {
+        qEn: "What is the average age of menarche?",
+        qAr: "ما متوسط عمر بدء الحيض (Menarche)؟",
+        options: [
+          { en: "12.4 years (9–17 years)", ar: "12.4 سنة (9–17 سنة)", c: true },
+          { en: "16.5 years (14–20 years)", ar: "16.5 سنة (14–20 سنة)", c: false },
+          { en: "8.2 years (6–10 years)", ar: "8.2 سنة (6–10 سنوات)", c: false },
+          { en: "18 years (15–22 years)", ar: "18 سنة (15–22 سنة)", c: false }
+        ],
+        expEn: "Menarche averages 12.4 years, with a normal range of 9 to 17 years.",
+        expAr: "متوسط عمر بدء الحيض 12.4 سنة والمدى الطبيعي 9 إلى 17 سنة."
+      },
+      {
+        qEn: "What is the normal range for menstrual cycle length?",
+        qAr: "ما المدى الطبيعي لطول الدورة الشهرية؟",
+        options: [
+          { en: "23–35 days (average 28)", ar: "23–35 يوماً (المتوسط 28)", c: true },
+          { en: "14–21 days", ar: "14–21 يوماً", c: false },
+          { en: "36–45 days", ar: "36–45 يوماً", c: false },
+          { en: "10–15 days", ar: "10–15 يوماً", c: false }
+        ],
+        expEn: "Normal cycle length averages 28 days, ranging from 23 to 35 days.",
+        expAr: "متوسط طول الدورة 28 يوماً ويتراوح بين 23 و35 يوماً."
+      },
+      {
+        qEn: "What is the normal amount of blood loss per menstrual cycle?",
+        qAr: "ما الكمية الطبيعية للدم المفقود في كل دورة شهرية؟",
+        options: [
+          { en: "30–80 mL", ar: "30–80 مل", c: true },
+          { en: "100–200 mL", ar: "100–200 مل", c: false },
+          { en: "5–15 mL", ar: "5–15 مل", c: false },
+          { en: "250–400 mL", ar: "250–400 مل", c: false }
+        ],
+        expEn: "Normal blood loss is 30–80 mL per cycle.",
+        expAr: "كمية الدم المفقود طبيعياً هي 30–80 مل لكل دورة."
+      },
+      {
+        qEn: "What is the usual duration of menstrual flow?",
+        qAr: "ما المدة المعتادة لنزول دم الحيض؟",
+        options: [
+          { en: "2–7 days", ar: "من يومين إلى 7 أيام", c: true },
+          { en: "10–14 days", ar: "من 10 إلى 14 يوماً", c: false },
+          { en: "1 day only", ar: "يوم واحد فقط", c: false },
+          { en: "8–12 days", ar: "من 8 إلى 12 يوماً", c: false }
+        ],
+        expEn: "Duration of menstrual flow is usually 2–7 days.",
+        expAr: "تستمر مدة نزول دم الحيض عادةً من يومين إلى 7 أيام."
+      },
+      {
+        qEn: "What is the most common symptom of menstruation?",
+        qAr: "ما أكثر أعراض الحيض شيوعاً؟",
+        options: [
+          { en: "Menstrual cramps", ar: "مغص الحيض", c: true },
+          { en: "High fever", ar: "ارتفاع شديد في الحرارة", c: false },
+          { en: "Blurred vision", ar: "تشوش الرؤية", c: false },
+          { en: "Chest pain", ar: "ألم الصدر", c: false }
+        ],
+        expEn: "Menstrual cramps caused by uterine contractions are the most common symptom.",
+        expAr: "مغص الحيض الناتج عن تقلصات الرحم هو العرض الأكثر شيوعاً."
+      },
+      {
+        qEn: "During which phase does estrogen increase and the endometrium grow?",
+        qAr: "في أي طور يرتفع الإستروجين وتنمو بطانة الرحم؟",
+        options: [
+          { en: "Proliferative phase", ar: "الطور التكاثري", c: true },
+          { en: "Secretory phase", ar: "الطور الإفرازي", c: false },
+          { en: "Ischemic phase", ar: "الطور الإقفاري", c: false },
+          { en: "Menstrual phase", ar: "طور الحيض", c: false }
+        ],
+        expEn: "In the proliferative phase, rising estrogen causes the endometrium to grow.",
+        expAr: "في الطور التكاثري يرتفع الإستروجين فتنمو بطانة الرحم."
+      },
+      {
+        qEn: "During which phase does progesterone rise to prepare the endometrium for implantation?",
+        qAr: "في أي طور يرتفع البروجستيرون وتتهيأ بطانة الرحم للانغراس؟",
+        options: [
+          { en: "Secretory phase", ar: "الطور الإفرازي", c: true },
+          { en: "Ischemic phase", ar: "الطور الإقفاري", c: false },
+          { en: "Proliferative phase", ar: "الطور التكاثري", c: false },
+          { en: "Menstrual phase", ar: "طور الحيض", c: false }
+        ],
+        expEn: "In the secretory phase, progesterone increases to prepare the endometrium for implantation.",
+        expAr: "في الطور الإفرازي يرتفع البروجستيرون فتتهيأ بطانة الرحم للانغراس."
+      },
+      {
+        qEn: "What happens in the ischemic phase?",
+        qAr: "ماذا يحدث في الطور الإقفاري؟",
+        options: [
+          { en: "Estrogen and progesterone drop; endometrium breaks down", ar: "انخفاض الإستروجين والبروجستيرون وتحلل البطانة", c: true },
+          { en: "Estrogen rises sharply", ar: "ارتفاع حاد في الإستروجين", c: false },
+          { en: "Ovulation occurs", ar: "تحدث الإباضة", c: false },
+          { en: "Endometrium thickens rapidly", ar: "تزداد سماكة البطانة بسرعة", c: false }
+        ],
+        expEn: "Falling estrogen and progesterone in the ischemic phase lead to breakdown of the endometrium.",
+        expAr: "انخفاض الإستروجين والبروجستيرون يؤدي إلى تحلل بطانة الرحم."
+      },
+      {
+        qEn: "What does the medical prefix 'Oligo-' mean?",
+        qAr: "ماذا تعني البادئة الطبية Oligo؟",
+        options: [
+          { en: "Few", ar: "قليل", c: true },
+          { en: "Excess", ar: "غزير", c: false },
+          { en: "Without / none", ar: "دون أو انعدام", c: false },
+          { en: "Painful", ar: "مؤلم", c: false }
+        ],
+        expEn: "Oligo means few; A means without/none; Dys means painful; Rhagia means excess.",
+        expAr: "Oligo تعني قليل، وA تعني انعدام، وDys تعني صعوبة أو ألم."
+      },
+      {
+        qEn: "What does the suffix '-rhagia' mean?",
+        qAr: "ماذا تعني اللاحقة الطبية Rhagia؟",
+        options: [
+          { en: "Excess or abnormal", ar: "غزير أو غير طبيعي", c: true },
+          { en: "Flow", ar: "تدفق", c: false },
+          { en: "Few", ar: "قليل", c: false },
+          { en: "None", ar: "انعدام", c: false }
+        ],
+        expEn: "Rhagia refers to excess or abnormal bleeding/discharge.",
+        expAr: "Rhagia تعني غزير أو غير طبيعي."
+      },
+      {
+        qEn: "How is Primary Amenorrhea defined?",
+        qAr: "كيف يُعرّف انقطاع الحيض الأولي؟",
+        options: [
+          { en: "No menstruation by age 15, or by 13 without secondary sex characteristics", ar: "عدم حدوث الحيض حتى عمر 15 سنة أو 13 عند غياب الصفات الثانوية", c: true },
+          { en: "Absence for 3 months in regular cycles", ar: "غياب الحيض 3 أشهر في الدورات المنتظمة", c: false },
+          { en: "Painful menstruation for 72 hours", ar: "حيض مؤلم لمدة 72 ساعة", c: false },
+          { en: "Absence after menopause", ar: "غياب الحيض بعد سن اليأس", c: false }
+        ],
+        expEn: "Primary amenorrhea is absence of menstruation by age 15 (or 13 if secondary sexual characteristics are absent).",
+        expAr: "انقطاع الحيض الأولي هو عدم حدوث الحيض حتى 15 سنة أو 13 سنة بدون صفات جنسية ثانوية."
+      },
+      {
+        qEn: "Secondary amenorrhea in a woman with previously regular cycles is absence of menstruation for:",
+        qAr: "انقطاع الحيض الثانوي لدى امرأة ذات دورات منتظمة سابقاً هو غياب الحيض لمدة:",
+        options: [
+          { en: "3 months", ar: "3 أشهر", c: true },
+          { en: "1 month", ar: "شهر واحد", c: false },
+          { en: "12 months", ar: "12 شهراً", c: false },
+          { en: "2 weeks", ar: "أسبوعين", c: false }
+        ],
+        expEn: "Secondary amenorrhea is 3 months without menses for regular cycles, or 6 months for irregular cycles.",
+        expAr: "انقطاع الحيض الثانوي هو غياب 3 أشهر للدورات المنتظمة أو 6 أشهر لغير المنتظمة."
+      },
+      {
+        qEn: "Which of the following is NOT listed as one of the four main causes of amenorrhea?",
+        qAr: "أي مما يلي ليس من المواضع الأربعة الرئيسية المسببة لانقطاع الحيض؟",
+        options: [
+          { en: "Kidneys", ar: "الكليتان", c: true },
+          { en: "Uterus and Vagina", ar: "الرحم والمهبل", c: false },
+          { en: "Ovaries", ar: "المبيضان", c: false },
+          { en: "Hypothalamus/CNS", ar: "الوطاء / الجهاز العصبي المركزي", c: false }
+        ],
+        expEn: "Amenorrhea arises from uterus/vagina, ovaries, pituitary gland, or hypothalamus/CNS.",
+        expAr: "أسباب انقطاع الحيض تشمل الرحم والمهبل، المبيضين، الغدة النخامية، والوطاء."
+      },
+      {
+        qEn: "What is dysmenorrhea?",
+        qAr: "ما المقصود بعسر الطمث (Dysmenorrhea)؟",
+        options: [
+          { en: "Painful menstruation caused by uterine contractions", ar: "الحيض المصحوب بالألم نتيجة تقلصات الرحم", c: true },
+          { en: "Absence of menstruation", ar: "انقطاع الحيض", c: false },
+          { en: "Irregular bleeding between cycles", ar: "نزف غير منتظم بين الدورات", c: false },
+          { en: "Menopause symptoms", ar: "أعراض سن اليأس", c: false }
+        ],
+        expEn: "Dysmenorrhea is painful menstruation lasting usually 48–72 hours after onset.",
+        expAr: "عسر الطمث هو حيض مؤلم يستمر عادةً 48–72 ساعة بعد بدء الحيض."
+      },
+      {
+        qEn: "Primary dysmenorrhea is mainly caused by:",
+        qAr: "ينجم عسر الطمث الأولي بشكل رئيسي عن:",
+        options: [
+          { en: "Increased prostaglandins", ar: "زيادة البروستاغلاندينات", c: true },
+          { en: "Uterine fibroids", ar: "الأورام الليفية الرحمية", c: false },
+          { en: "Endometriosis", ar: "الانتباذ البطاني الرحمي", c: false },
+          { en: "Adenomyosis", ar: "العضال الغدي الرحمي", c: false }
+        ],
+        expEn: "Primary (spasmodic) dysmenorrhea occurs without underlying pelvic disease and is mainly due to prostaglandins.",
+        expAr: "عسر الطمث الأولي يحدث بدون مرض حوضي كامن وينجم أساساً عن زيادة البروستاغلاندينات."
+      },
+      {
+        qEn: "Which is an example of Secondary (Congestive) Dysmenorrhea?",
+        qAr: "أي مما يلي يُعد مثالاً على سبب لعسر الطمث الثانوي (الاحتقاني)؟",
+        options: [
+          { en: "Endometriosis", ar: "الانتباذ البطاني الرحمي", c: true },
+          { en: "Lack of water intake", ar: "قلة شرب الماء", c: false },
+          { en: "Stress alone", ar: "التوتر وحده", c: false },
+          { en: "Normal puberty", ar: "البلوغ الطبيعي", c: false }
+        ],
+        expEn: "Secondary dysmenorrhea is caused by pelvic disorders such as endometriosis, adenomyosis, or fibroids.",
+        expAr: "عسر الطمث الثانوي ينتج عن اضطراب كامن مثل الانتباذ البطاني الرحمي أو العضال الغدي أو الأورام الليفية."
+      },
+      {
+        qEn: "Which medication class is recommended for pain relief in dysmenorrhea?",
+        qAr: "أي فئة دوائية يُوصى بها لتخفيف الألم في عسر الطمث؟",
+        options: [
+          { en: "NSAIDs (e.g., ibuprofen)", ar: "مضادات الالتهاب غير الستيرويدية (مثل الإيبوبروفين)", c: true },
+          { en: "Antibiotics", ar: "المضادات الحيوية", c: false },
+          { en: "Antifungals", ar: "مضادات الفطريات", c: false },
+          { en: "Antihistamines", ar: "مضادات الهيستامين", c: false }
+        ],
+        expEn: "NSAIDs such as ibuprofen are used to relieve menstrual pain.",
+        expAr: "تُستخدم مضادات الالتهاب غير الستيرويدية مثل الإيبوبروفين لتخفيف ألم الحيض."
+      },
+      {
+        qEn: "During which phase does Premenstrual Syndrome (PMS) occur?",
+        qAr: "خلال أي طور تحدث متلازمة ما قبل الحيض (PMS)؟",
+        options: [
+          { en: "Luteal phase (before menstruation)", ar: "الطور الأصفري (قبل الحيض)", c: true },
+          { en: "Menstrual phase", ar: "طور الحيض", c: false },
+          { en: "Post-menopause", ar: "بعد انقطاع الطمث", c: false },
+          { en: "Childhood", ar: "الطفولة", c: false }
+        ],
+        expEn: "PMS occurs during the luteal phase and usually disappears shortly after menstruation begins.",
+        expAr: "تحدث متلازمة ما قبل الحيض في الطور الأصفري وتختفي بعد بدء الحيض بقليل."
+      },
+      {
+        qEn: "Which neurotransmitter is specifically associated with PMS?",
+        qAr: "أي ناقل عصبي يرتبط بشكل خاص بمتلازمة ما قبل الحيض (PMS)؟",
+        options: [
+          { en: "Serotonin", ar: "السيروتونين", c: true },
+          { en: "Insulin", ar: "الإنسولين", c: false },
+          { en: "Thyroxine", ar: "الثيروكسين", c: false },
+          { en: "Glucagon", ar: "الغلوكاغون", c: false }
+        ],
+        expEn: "PMS is associated with hormonal fluctuations and changes in neurotransmitters, especially serotonin.",
+        expAr: "ترتبط المتلازمة بالتقلبات الهرمونية وتغيرات النواقل العصبية وخاصة السيروتونين."
+      },
+      {
+        qEn: "In PMS symptom classification, what does 'H - Hydration' include?",
+        qAr: "في تصنيف أعراض PMS، ماذا يشمل نوع احتباس السوائل (H - Hydration)؟",
+        options: [
+          { en: "Bloating, weight gain, breast tenderness", ar: "الانتفاخ، زيادة الوزن، ألم الثديين", c: true },
+          { en: "Craving sweets or salty foods", ar: "اشتهاء الحلويات أو المالحة", c: false },
+          { en: "Anxiety and tension", ar: "القلق والتوتر", c: false },
+          { en: "Sadness and irritability", ar: "الحزن وسرعة الانفعال", c: false }
+        ],
+        expEn: "PMS-H (Hydration) includes bloating, weight gain, and breast tenderness.",
+        expAr: "يشمل نوع احتباس السوائل (H) الانتفاخ وزيادة الوزن وألم الثديين."
+      },
+      {
+        qEn: "How long should PMS symptoms be recorded to establish diagnosis?",
+        qAr: "لمدة كم دورة شهرية يجب تسجيل الأعراض لتشخيص PMS؟",
+        options: [
+          { en: "At least two menstrual cycles", ar: "دورتين شهريتين على الأقل", c: true },
+          { en: "One week", ar: "أسبوع واحد", c: false },
+          { en: "One cycle only", ar: "دورة واحدة فقط", c: false },
+          { en: "One year", ar: "سنة كاملة", c: false }
+        ],
+        expEn: "Diagnosis requires recording symptoms for at least two menstrual cycles.",
+        expAr: "يتطلب التشخيص تسجيل الأعراض لمدة دورتين شهريتين على الأقل."
+      },
+      {
+        qEn: "What is the normal color of menstrual blood?",
+        qAr: "ما اللون الطبيعي لدم الحيض؟",
+        options: [
+          { en: "Dark red", ar: "أحمر داكن", c: true },
+          { en: "Greenish yellow", ar: "أصفر مخضر", c: false },
+          { en: "Bright white", ar: "أبيض ناصع", c: false },
+          { en: "Clear water", ar: "شفاف كالماء", c: false }
+        ],
+        expEn: "Normal menstrual blood is dark red with a slight characteristic odor.",
+        expAr: "اللون الطبيعي لدم الحيض هو الأحمر الداكن مع رائحة خفيفة مميزة."
+      },
+      {
+        qEn: "Which position helps relieve menstrual cramps?",
+        qAr: "أي وضعية تساعد على تخفيف مغص الحيض؟",
+        options: [
+          { en: "Lying on the side with knees bent", ar: "الاستلقاء على الجانب مع ثني الركبتين", c: true },
+          { en: "Standing continuously", ar: "الوقوف المستمر", c: false },
+          { en: "Heavy lifting", ar: "رفع الأثقال", c: false },
+          { en: "Lying flat on stomach with weight", ar: "الاستلقاء على البطن مع حمل وزن", c: false }
+        ],
+        expEn: "Lying on the side with knees bent is a comfortable position recommended for dysmenorrhea.",
+        expAr: "الاستلقاء على الجانب مع ثني الركبتين وضعية مريحة موصى بها لتخفيف المغص."
+      },
+      {
+        qEn: "Amenorrhea is considered normal in all of the following EXCEPT:",
+        qAr: "يُعد انقطاع الحيض طبيعياً في جميع الحالات التالية ما عدا:",
+        options: [
+          { en: "Non-pregnant 25-year-old woman", ar: "امرأة بعمر 25 سنة غير حامل", c: true },
+          { en: "Before puberty", ar: "قبل البلوغ", c: false },
+          { en: "During pregnancy", ar: "أثناء الحمل", c: false },
+          { en: "After menopause", ar: "بعد انقطاع الطمث", c: false }
+        ],
+        expEn: "Amenorrhea is normal before puberty, during pregnancy, temporarily postpartum, and after menopause.",
+        expAr: "انقطاع الحيض طبيعي قبل البلوغ، وأثناء الحمل، وبعد الولادة مؤقتاً، وبعد انقطاع الطمث."
+      },
+      {
+        qEn: "In PMS, 'C - Craving' refers to:",
+        qAr: "في أعراض PMS، يشير الحرف C (Craving) إلى:",
+        options: [
+          { en: "Craving sweets or salty foods", ar: "اشتهاء الحلويات أو الأطعمة المالحة", c: true },
+          { en: "Chest pain", ar: "ألم في الصدر", c: false },
+          { en: "Chronic cough", ar: "سعال مزمن", c: false },
+          { en: "Constipation", ar: "إمساك", c: false }
+        ],
+        expEn: "PMS-C includes craving sweets or salty foods.",
+        expAr: "يشير PMS-C إلى اشتهاء الحلويات أو الأطعمة المالحة."
+      }
+    ]
+  },
+  {
+    id: 4,
+    badge: "المحاضرة 4 | Lec 4",
+    titleAr: "التهابات الجهاز التناسلي",
+    titleEn: "Infection of the Genital Tract",
+    note: "",
+    questions: [
+      {
+        qEn: "What is vulval pruritus?",
+        qAr: "ما المقصود بحكة الفرج (Vulval Pruritus)؟",
+        options: [
+          { en: "Itching of the external female genitalia", ar: "حكة في الأعضاء التناسلية الأنثوية الخارجية", c: true },
+          { en: "Inflammation of the ovary", ar: "التهاب المبيض", c: false },
+          { en: "Prolapse of the bladder", ar: "هبوط المثانة", c: false },
+          { en: "Cancer of the cervix", ar: "سرطان عنق الرحم", c: false }
+        ],
+        expEn: "Vulval pruritus is acute or chronic itching of the vulva (external female genitalia).",
+        expAr: "حكة الفرج هي حكة حادة أو مزمنة تصيب الأعضاء التناسلية الخارجية للمرأة."
+      },
+      {
+        qEn: "Which fungal infection commonly causes vulval pruritus?",
+        qAr: "أي عدوى فطرية تسبب حكة الفرج بشكل شائع؟",
+        options: [
+          { en: "Candidiasis", ar: "داء المبيضات (Candidiasis)", c: true },
+          { en: "Malaria", ar: "الملاريا", c: false },
+          { en: "Tuberculosis", ar: "السل", c: false },
+          { en: "Tetanus", ar: "الكزاز", c: false }
+        ],
+        expEn: "Fungal infections such as candidiasis are a common cause of vulval pruritus.",
+        expAr: "العدوى الفطرية مثل داء المبيضات من الأسباب الشائعة لحكة الفرج."
+      },
+      {
+        qEn: "Which clothing advice is recommended in nursing care for vulval pruritus?",
+        qAr: "ما النصيحة المتعلقة بالملابس ضمن الرعاية التمريضية لحكة الفرج؟",
+        options: [
+          { en: "Wear loose clothing and cotton underwear", ar: "ارتداء ملابس فضفاضة وملابس داخلية قطنية", c: true },
+          { en: "Wear tight synthetic clothing", ar: "ارتداء ملابس صناعية ضيقة", c: false },
+          { en: "Keep the area moist constantly", ar: "إبقاء المنطقة رطبة باستمرار", c: false },
+          { en: "Use scented soaps daily", ar: "استخدام الصابون المعطر يومياً", c: false }
+        ],
+        expEn: "Patients should wear loose clothing, cotton underwear, and keep the area clean, dry, and ventilated.",
+        expAr: "يُنصح بارتداء ملابس فضفاضة وقطنية وإبقاء المنطقة نظيفة وجافة وجيدة التهوية."
+      },
+      {
+        qEn: "Cervicitis is inflammation of which anatomical structure?",
+        qAr: "التهاب عنق الرحم (Cervicitis) يصيب أي بنية تشريحية؟",
+        options: [
+          { en: "The cervix, especially endocervical glands", ar: "عنق الرحم وخاصة غدد باطن العنق", c: true },
+          { en: "The fallopian tubes", ar: "قناتي فالوب", c: false },
+          { en: "The mammary glands", ar: "الغدد الثديية", c: false },
+          { en: "The bladder", ar: "المثانة", c: false }
+        ],
+        expEn: "Cervicitis is acute or chronic inflammation of the cervix, especially the endocervical glands.",
+        expAr: "التهاب عنق الرحم هو التهاب حاد أو مزمن يصيب عنق الرحم وخاصة غدد باطن العنق."
+      },
+      {
+        qEn: "Which two bacteria are major causes of cervicitis?",
+        qAr: "أي بكتيريتين تعدان من أبرز أسباب التهاب عنق الرحم؟",
+        options: [
+          { en: "Chlamydia trachomatis & Neisseria gonorrhoeae", ar: "الكلاميديا والسيلان", c: true },
+          { en: "E. coli & Salmonella", ar: "الإشريكية القولونية والسالمونيلا", c: false },
+          { en: "Bacillus & Clostridium", ar: "العصوية والمطثية", c: false },
+          { en: "Vibrio cholerae & H. pylori", ar: "الكوليرا والملوية البوابية", c: false }
+        ],
+        expEn: "Chlamydia trachomatis and Neisseria gonorrhoeae are primary bacterial causes of cervicitis.",
+        expAr: "الكلاميديا والنيسرية البنية (السيلان) من أهم الأسباب البكتيرية لالتهاب عنق الرحم."
+      },
+      {
+        qEn: "Which viruses can cause cervicitis?",
+        qAr: "أي فيروسات يمكن أن تسبب التهاب عنق الرحم؟",
+        options: [
+          { en: "HSV and HPV", ar: "الهربس البسيط (HSV) والورم الحليمي البشري (HPV)", c: true },
+          { en: "Polio and Rabies", ar: "شلل الأطفال وداء الكلب", c: false },
+          { en: "Hepatitis A only", ar: "التهاب الكبد أ فقط", c: false },
+          { en: "Influenza virus", ar: "فيروس الإنفلونزا", c: false }
+        ],
+        expEn: "Viral causes include herpes simplex virus (HSV) and human papillomavirus (HPV).",
+        expAr: "تشمل الأسباب الفيروسية فيروس الهربس البسيط وفيروس الورم الحليمي البشري."
+      },
+      {
+        qEn: "What does NAAT stand for or detect in cervicitis diagnosis?",
+        qAr: "ما الغرض من فحص NAAT في تشخيص التهاب عنق الرحم؟",
+        options: [
+          { en: "To detect Chlamydia and Gonorrhea", ar: "للكشف عن الكلاميديا والسيلان", c: true },
+          { en: "To measure bone density", ar: "لقياس كثافة العظام", c: false },
+          { en: "To detect pregnancy", ar: "للكشف عن الحمل", c: false },
+          { en: "To assess blood sugar", ar: "لتقييم سكر الدم", c: false }
+        ],
+        expEn: "NAAT is used to detect Chlamydia and Gonorrhea accurately.",
+        expAr: "يُستخدم فحص NAAT للكشف عن الكلاميديا والسيلان."
+      },
+      {
+        qEn: "Which antibiotic is commonly used for chlamydial cervicitis in nonpregnant women?",
+        qAr: "أي مضاد حيوي يُستخدم عادةً لالتهاب عنق الرحم بالكلاميديا عند غير الحوامل؟",
+        options: [
+          { en: "Doxycycline", ar: "الدوكسيسيكلين", c: true },
+          { en: "Ceftriaxone", ar: "السيفترياكسون", c: false },
+          { en: "Ibuprofen", ar: "الإيبوبروفين", c: false },
+          { en: "Aspirin", ar: "الأسبرين", c: false }
+        ],
+        expEn: "Doxycycline is commonly used for chlamydial cervicitis in nonpregnant women.",
+        expAr: "يُستخدم الدوكسيسيكلين عادةً لعلاج الكلاميديا لدى غير الحوامل."
+      },
+      {
+        qEn: "Which antibiotic is used when gonorrhea is present or suspected?",
+        qAr: "أي مضاد حيوي يُستخدم عند وجود أو الاشتباه بمرض السيلان؟",
+        options: [
+          { en: "Ceftriaxone", ar: "السيفترياكسون", c: true },
+          { en: "Doxycycline", ar: "الدوكسيسيكلين", c: false },
+          { en: "Paracetamol", ar: "الباراسيتامول", c: false },
+          { en: "Vitamin D", ar: "فيتامين د", c: false }
+        ],
+        expEn: "Ceftriaxone is used when gonorrhea is present or suspected.",
+        expAr: "يُستخدم السيفترياكسون عند وجود أو الاشتباه بالسيلان."
+      },
+      {
+        qEn: "Which discharge appearance is characteristic of cervicitis?",
+        qAr: "ما شكل الإفرازات المميز لالتهاب عنق الرحم؟",
+        options: [
+          { en: "Yellow or mucopurulent", ar: "صفراء أو مخاطية قيحية", c: true },
+          { en: "Clear and odorless", ar: "شفافة وبلا رائحة", c: false },
+          { en: "Bright green dry flakes", ar: "قشور جافة خضراء", c: false },
+          { en: "Black clots", ar: "جلطات سوداء", c: false }
+        ],
+        expEn: "Cervicitis may be asymptomatic or cause yellow/mucopurulent abnormal vaginal discharge.",
+        expAr: "قد يسبب التهاب عنق الرحم إفرازات مهبلية صفراء أو مخاطية قيحية."
+      },
+      {
+        qEn: "Which immune cells are primarily attacked by HIV?",
+        qAr: "أي خلايا مناعية يهاجمها فيروس نقص المناعة البشرية (HIV) بشكل رئيسي؟",
+        options: [
+          { en: "CD4 T-cells", ar: "خلايا T المساعدة (CD4)", c: true },
+          { en: "Red blood cells", ar: "خلايا الدم الحمراء", c: false },
+          { en: "Platelets", ar: "الصفائح الدموية", c: false },
+          { en: "Muscle fibers", ar: "الألياف العضلية", c: false }
+        ],
+        expEn: "HIV attacks the immune system, especially CD4 T-cells.",
+        expAr: "يهاجم فيروس HIV الجهاز المناعي وخاصة خلايا CD4 التائية."
+      },
+      {
+        qEn: "What can untreated HIV infection progress to?",
+        qAr: "إلى ماذا يمكن أن تتطور عدوى HIV غير المعالجة؟",
+        options: [
+          { en: "AIDS", ar: "متلازمة نقص المناعة المكتسب (الإيدز)", c: true },
+          { en: "Endometriosis", ar: "الانتباذ البطاني الرحمي", c: false },
+          { en: "Cystocele", ar: "القيلة المثانية", c: false },
+          { en: "Amenorrhea", ar: "انقطاع الحيض", c: false }
+        ],
+        expEn: "Untreated HIV can progress to Acquired Immunodeficiency Syndrome (AIDS).",
+        expAr: "قد تتطور العدوى غير المعالجة إلى الإيدز (AIDS)."
+      },
+      {
+        qEn: "Which of the following is a main route of HIV transmission?",
+        qAr: "أي مما يلي يُعد من الطرق الرئيسية لانتقال فيروس HIV؟",
+        options: [
+          { en: "Sharing contaminated needles or syringes", ar: "مشاركة الإبر أو المحاقن الملوثة", c: true },
+          { en: "Shaking hands", ar: "المصافحة", c: false },
+          { en: "Sharing a classroom", ar: "الجلوس في نفس الصف", c: false },
+          { en: "Drinking water from a bottle", ar: "شرب الماء", c: false }
+        ],
+        expEn: "HIV transmits via unprotected sex, contaminated needles, mother-to-child, or infected blood.",
+        expAr: "ينتقل HIV عبر الاتصال الجنسي غير المحمي أو الإبر الملوثة أو من الأم للطفل أو الدم الملوث."
+      },
+      {
+        qEn: "How can HIV be transmitted from an infected mother to her baby?",
+        qAr: "كيف يمكن أن ينتقل HIV من الأم المصابة إلى طفلها؟",
+        options: [
+          { en: "During pregnancy, childbirth, or breastfeeding", ar: "أثناء الحمل أو الولادة أو الرضاعة الطبيعية", c: true },
+          { en: "Through hugging only", ar: "عن طريق العناق فقط", c: false },
+          { en: "Through crying", ar: "عن طريق البكاء", c: false },
+          { en: "It cannot transmit", ar: "لا يمكن أن ينتقل", c: false }
+        ],
+        expEn: "Vertical transmission can occur during pregnancy, childbirth, or breastfeeding.",
+        expAr: "يمكن انتقال الفيروس أثناء الحمل أو الولادة أو الرضاعة الطبيعية."
+      },
+      {
+        qEn: "Which oral finding is a listed sign of HIV infection?",
+        qAr: "أي علامة فموية مذكورة ضمن أعراض عدوى HIV؟",
+        options: [
+          { en: "Frequent yeast infections in the mouth", ar: "التهابات فطرية متكررة في الفم", c: true },
+          { en: "Increased enamel hardness", ar: "زيادة صلابة مينا الأسنان", c: false },
+          { en: "Bleeding gums only", ar: "نزف اللثة فقط", c: false },
+          { en: "No oral findings", ar: "لا توجد أعراض فموية", c: false }
+        ],
+        expEn: "Frequent yeast infections, especially in the mouth, are a sign of HIV.",
+        expAr: "تُعد العدوى الفطرية المتكررة وخاصة في الفم من علامات HIV."
+      },
+      {
+        qEn: "Which of the following is NOT listed as a symptom of HIV?",
+        qAr: "أي مما يلي غير مذكور ضمن أعراض فيروس HIV؟",
+        options: [
+          { en: "Rapid weight gain", ar: "زيادة سريعة في الوزن", c: true },
+          { en: "Night sweats and low-grade fever", ar: "تعرق ليلي وحمى خفيفة", c: false },
+          { en: "Lack of energy and fatigue", ar: "قلة الطاقة والتعب", c: false },
+          { en: "Short-term memory problems", ar: "مشاكل في الذاكرة قصيرة المدى", c: false }
+        ],
+        expEn: "HIV causes weight loss, fatigue, night sweats, fever, skin rashes, and memory problems.",
+        expAr: "يسبب HIV فقدان الوزن وليس زيادته، مع تعب وحمى وتعرق ليلي."
+      },
+      {
+        qEn: "What is dyspareunia?",
+        qAr: "ما المقصود بعسر الجماع (Dyspareunia)؟",
+        options: [
+          { en: "Pain during sexual intercourse", ar: "الألم أثناء الجماع", c: true },
+          { en: "Pain during urination", ar: "الألم أثناء التبول", c: false },
+          { en: "Bleeding after menopause", ar: "نزيف بعد سن اليأس", c: false },
+          { en: "Absence of urination", ar: "انعدام التبول", c: false }
+        ],
+        expEn: "Dyspareunia means pain during sexual intercourse; dysuria means burning/pain during urination.",
+        expAr: "عسر الجماع هو الألم أثناء الاتصال الجنسي، أما عسر التبول فهو الألم أثناء التبول."
+      },
+      {
+        qEn: "What is essential regarding sexual partners when an STI causing cervicitis is diagnosed?",
+        qAr: "ما الإجراء الضروري تجاه الشريك الجنسي عند تشخيص عدوى منقولة جنسياً مسببة لالتهاب عنق الرحم؟",
+        options: [
+          { en: "Treatment of sexual partners", ar: "علاج الشريك الجنسي", c: true },
+          { en: "Ignore the partner", ar: "تجاهل علاج الشريك", c: false },
+          { en: "Continue unprotected intercourse", ar: "مواصلة الجماع غير المحمي", c: false },
+          { en: "Stop antibiotics early", ar: "إيقاف المضاد الحيوي مبكراً", c: false }
+        ],
+        expEn: "Partners must be treated and intercourse avoided until treatment is completed.",
+        expAr: "يجب علاج الشريك وتجنب الجماع حتى اكتمال العلاج واختفاء الأعراض."
+      },
+      {
+        qEn: "Which rare condition can be a cause of vulval pruritus?",
+        qAr: "أي حالة نادرة قد تكون سبباً لحكة الفرج؟",
+        options: [
+          { en: "Vulval cancer (malignancy)", ar: "سرطان الفرج (الورم الخبيث)", c: true },
+          { en: "Ovarian fibroma", ar: "الورم الليفي في المبيض", c: false },
+          { en: "Menopause alone", ar: "سن اليأس وحده", c: false },
+          { en: "Pregnancy", ar: "الحمل", c: false }
+        ],
+        expEn: "Rarely, malignancy such as vulval cancer can present with vulval pruritus.",
+        expAr: "نادراً ما يكون الورم الخبيث مثل سرطان الفرج سبباً لحكة الفرج."
+      },
+      {
+        qEn: "Which nursing care action protects patient dignity in genital tract infections?",
+        qAr: "أي إجراء تمريضي يحمي كرامة المريضة في التهابات الجهاز التناسلي؟",
+        options: [
+          { en: "Maintaining patient privacy and confidentiality", ar: "الحفاظ على خصوصية المريضة وسرية معلوماتها", c: true },
+          { en: "Sharing results publicly", ar: "مشاركة النتائج علناً", c: false },
+          { en: "Refusing follow-up care", ar: "رفض المتابعة الطبية", c: false },
+          { en: "Discouraging questions", ar: "منع المريضة من طرح الأسئلة", c: false }
+        ],
+        expEn: "Nursing care includes psychological support, follow-up, and strict privacy and confidentiality.",
+        expAr: "تشمل الرعاية التمريضية الدعم النفسي والحفاظ على خصوصية وسرية بيانات المريضة."
+      },
+      {
+        qEn: "Which skin diseases can cause vulval pruritus?",
+        qAr: "أي أمراض جلدية قد تسبب حكة الفرج؟",
+        options: [
+          { en: "Dermatitis, eczema, and psoriasis", ar: "التهاب الجلد، الإكزيما، والصدفية", c: true },
+          { en: "Osteoporosis", ar: "هشاشة العظام", c: false },
+          { en: "Anemia", ar: "فقر الدم", c: false },
+          { en: "Hypertension", ar: "ارتفاع ضغط الدم", c: false }
+        ],
+        expEn: "Dermatitis, eczema, and psoriasis are listed skin causes of vulval pruritus.",
+        expAr: "التهاب الجلد والإكزيما والصدفية من الأسباب الجلدية لحكة الفرج."
+      },
+      {
+        qEn: "Which allergic irritants should be avoided in vulval pruritus?",
+        qAr: "ما المهيجات التحسسية التي يجب تجنبها عند الإصابة بحكة الفرج؟",
+        options: [
+          { en: "Soaps, perfumes, and scented sanitary pads", ar: "الصابون، العطور، والفوط المعطرة", c: true },
+          { en: "Plain water", ar: "الماء النقي", c: false },
+          { en: "Cotton underwear", ar: "الملابس القطنية", c: false },
+          { en: "Loose clothing", ar: "الملابس الفضفاضة", c: false }
+        ],
+        expEn: "Identify and avoid irritants like soaps, perfumes, and scented products.",
+        expAr: "يجب تجنب الصابون والعطور والمنتجات المعطرة واستخدام الماء أو منظفات لطيفة."
+      },
+      {
+        qEn: "What does dysuria refer to?",
+        qAr: "إلى ماذا يشير مصطلح عسر التبول (Dysuria)؟",
+        options: [
+          { en: "Burning or pain during urination", ar: "حرقة أو ألم أثناء التبول", c: true },
+          { en: "Pain during menstruation", ar: "ألم أثناء الحيض", c: false },
+          { en: "Pain during intercourse", ar: "ألم أثناء الجماع", c: false },
+          { en: "Excessive urination", ar: "كثرة التبول", c: false }
+        ],
+        expEn: "Dysuria is burning or pain during urination, a possible symptom of cervicitis.",
+        expAr: "عسر التبول هو الشعور بحرقة أو ألم أثناء التبول."
+      },
+      {
+        qEn: "Which risk factor increases the chance of HIV transmission?",
+        qAr: "أي عامل خطر يزيد من احتمالية انتقال فيروس HIV؟",
+        options: [
+          { en: "Not using condoms and having other STIs", ar: "عدم استخدام الواقي الذكري والإصابة بأمراض منقولة جنسياً أخرى", c: true },
+          { en: "Regular exercise", ar: "التمارين الرياضية المنتظمة", c: false },
+          { en: "High-fiber diet", ar: "الغذاء الغني بالألياف", c: false },
+          { en: "Vitamin D intake", ar: "تناول فيتامين د", c: false }
+        ],
+        expEn: "Multiple partners, other STIs, and not using condoms increase HIV risk.",
+        expAr: "تعدد الشركاء والأمراض المنقولة جنسياً وعدم استخدام الواقي الذكري عوامل خطر رئيسية."
+      },
+      {
+        qEn: "Which protozoon is listed under 'Other infections' causing cervicitis?",
+        qAr: "أي طفيلي مذكور ضمن 'العدوى الأخرى' المسببة لالتهاب عنق الرحم؟",
+        options: [
+          { en: "Trichomonas vaginalis", ar: "المشعرة المهبلية (Trichomonas vaginalis)", c: true },
+          { en: "Candida albicans", ar: "المبيضات البيضاء", c: false },
+          { en: "Plasmodium", ar: "المتصورة", c: false },
+          { en: "Entamoeba", ar: "الأميبا", c: false }
+        ],
+        expEn: "Trichomonas vaginalis and Mycoplasma genitalium are listed under other infections causing cervicitis.",
+        expAr: "المشعرة المهبلية والميكوبلازما التناسلية مذكورة كأسباب أخرى لالتهاب عنق الرحم."
+      }
+    ]
+  },
+  {
+    id: 5,
+    badge: "المحاضرة 5 | Lec 5",
+    titleAr: "الاضطرابات النسائية (الأورام الليفية الرحمية)",
+    titleEn: "Gynecological Disorders (Uterine Fibroids)",
+    note: "تم استبعاد فقرة تليّف المبايض (Ovarian Fibroma) بالكامل.",
+    questions: [
+      {
+        qEn: "What is another medical name for uterine fibroids?",
+        qAr: "ما الاسم الطبي الآخر للأورام الليفية الرحمية؟",
+        options: [
+          { en: "Leiomyoma", ar: "الورم العضلي الأملس (Leiomyoma)", c: true },
+          { en: "Cystocele", ar: "القيلة المثانية", c: false },
+          { en: "Menarche", ar: "بدء الحيض", c: false },
+          { en: "Cervicitis", ar: "التهاب عنق الرحم", c: false }
+        ],
+        expEn: "Uterine fibroids are also called leiomyomas.",
+        expAr: "تُعرف الأورام الليفية الرحمية طبياً أيضاً بالورم العضلي الأملس (Leiomyoma)."
+      },
+      {
+        qEn: "From which layer of the uterus do uterine fibroids arise?",
+        qAr: "من أي طبقة في الرحم تنشأ الأورام الليفية الرحمية؟",
+        options: [
+          { en: "Myometrium (smooth muscle layer)", ar: "عضل الرحم (طبقة العضلات الملساء)", c: true },
+          { en: "Perimetrium", ar: "الغشاء المحيط بالرحم", c: false },
+          { en: "Cervical mucus", ar: "مخاط عنق الرحم", c: false },
+          { en: "Vaginal epithelium", ar: "ظهارة المهبل", c: false }
+        ],
+        expEn: "Fibroids are benign tumors arising from the smooth muscle cells of the myometrium.",
+        expAr: "تنشأ الأورام الليفية الحميدة من خلايا العضلات الملساء في عضل الرحم."
+      },
+      {
+        qEn: "Are uterine fibroids benign or malignant?",
+        qAr: "هل الأورام الليفية الرحمية أورام حميدة أم خبيثة؟",
+        options: [
+          { en: "Benign tumors", ar: "أورام حميدة", c: true },
+          { en: "Always malignant", ar: "خبيثة دائماً", c: false },
+          { en: "Infectious cysts", ar: "أكياس معدية", c: false },
+          { en: "Parasitic growths", ar: "نمو طفيلي", c: false }
+        ],
+        expEn: "Uterine fibroids are benign tumors and may be single or multiple.",
+        expAr: "الأورام الليفية الرحمية أورام حميدة وقد تكون مفردة أو متعددة."
+      },
+      {
+        qEn: "Which hormones influence the growth of uterine fibroids?",
+        qAr: "أي هرمونات تؤثر في نمو الأورام الليفية الرحمية؟",
+        options: [
+          { en: "Estrogen and progesterone", ar: "الإستروجين والبروجستيرون", c: true },
+          { en: "Insulin and glucagon", ar: "الإنسولين والغلوكاغون", c: false },
+          { en: "Oxytocin only", ar: "الأوكسيتوسين فقط", c: false },
+          { en: "Prolactin only", ar: "البرولاكتين فقط", c: false }
+        ],
+        expEn: "Estrogen and progesterone influence uterine fibroid growth.",
+        expAr: "يؤثر هرمونا الإستروجين والبروجستيرون في نمو الأورام الليفية."
+      },
+      {
+        qEn: "During which stage of life do uterine fibroids most commonly occur?",
+        qAr: "في أي مرحلة عمرية تحدث الأورام الليفية الرحمية بشكل أكثر شيوعاً؟",
+        options: [
+          { en: "Reproductive years", ar: "سن الإنجاب", c: true },
+          { en: "Early childhood", ar: "الطفولة المبكرة", c: false },
+          { en: "Infancy", ar: "مرحلة الرضاعة", c: false },
+          { en: "Before birth", ar: "قبل الولادة", c: false }
+        ],
+        expEn: "Fibroids commonly occur during the reproductive age.",
+        expAr: "تحدث الأورام الليفية بشكل شائع خلال سنوات الإنجاب."
+      },
+      {
+        qEn: "Which of the following is a risk factor for uterine fibroids?",
+        qAr: "أي مما يلي يُعد عامل خطورة للإصابة بالأورام الليفية الرحمية؟",
+        options: [
+          { en: "Family history and obesity", ar: "التاريخ العائلي والسمنة", c: true },
+          { en: "Low body weight and exercise", ar: "انخفاض الوزن والتمارين", c: false },
+          { en: "High-fiber diet", ar: "الغذاء الغني بالألياف", c: false },
+          { en: "Regular sleep", ar: "النوم المنتظم", c: false }
+        ],
+        expEn: "Risk factors include hormonal factors, reproductive age, family history, and obesity.",
+        expAr: "تشمل عوامل الخطورة العوامل الهرمونية، سن الإنجاب، التاريخ العائلي، والسمنة."
+      },
+      {
+        qEn: "Which type of fibroid grows beneath the uterine lining and projects into the uterine cavity?",
+        qAr: "أي نوع من الأورام الليفية ينمو أسفل بطانة الرحم ويبرز داخل تجويف الرحم؟",
+        options: [
+          { en: "Submucosal fibroids", ar: "الأورام الليفية تحت المخاطية", c: true },
+          { en: "Subserosal fibroids", ar: "الأورام الليفية تحت المصلية", c: false },
+          { en: "Intramural fibroids", ar: "الأورام الليفية داخل الجدار العضلي", c: false },
+          { en: "Cervical fibroids", ar: "الأورام الليفية العنقية", c: false }
+        ],
+        expEn: "Submucosal fibroids grow beneath the endometrium and project into the uterine cavity.",
+        expAr: "الأورام تحت المخاطية تنمو أسفل بطانة الرحم وتبرز داخل تجويف الرحم."
+      },
+      {
+        qEn: "Which type of fibroid develops within the muscular wall of the uterus?",
+        qAr: "أي نوع ينشأ داخل الجدار العضلي للرحم؟",
+        options: [
+          { en: "Intramural fibroids", ar: "الأورام الليفية داخل الجدار العضلي", c: true },
+          { en: "Submucosal fibroids", ar: "تحت المخاطية", c: false },
+          { en: "Subserosal fibroids", ar: "تحت المصلية", c: false },
+          { en: "Cervical fibroids", ar: "العنقية", c: false }
+        ],
+        expEn: "Intramural fibroids develop within the muscular wall (myometrium) of the uterus.",
+        expAr: "الأورام داخل الجدار العضلي تنشأ داخل جدار الرحم العضلي."
+      },
+      {
+        qEn: "Which type of fibroid projects outward beneath the outer surface of the uterus?",
+        qAr: "أي نوع ينمو أسفل السطح الخارجي للرحم ويبرز إلى الخارج؟",
+        options: [
+          { en: "Subserosal fibroids", ar: "الأورام الليفية تحت المصلية", c: true },
+          { en: "Submucosal fibroids", ar: "تحت المخاطية", c: false },
+          { en: "Intramural fibroids", ar: "داخل الجدار العضلي", c: false },
+          { en: "Cervical fibroids", ar: "العنقية", c: false }
+        ],
+        expEn: "Subserosal fibroids grow beneath the outer surface and project outward.",
+        expAr: "الأورام تحت المصلية تنمو أسفل السطح الخارجي للرحم وتبرز للخارج."
+      },
+      {
+        qEn: "Where do cervical fibroids develop?",
+        qAr: "أين تنشأ الأورام الليفية العنقية؟",
+        options: [
+          { en: "In the cervix", ar: "في عنق الرحم", c: true },
+          { en: "In the fallopian tube", ar: "في قناة فالوب", c: false },
+          { en: "In the ovary", ar: "في المبيض", c: false },
+          { en: "In the breast", ar: "في الثدي", c: false }
+        ],
+        expEn: "Cervical fibroids develop in the cervix.",
+        expAr: "تنشأ الأورام الليفية العنقية في عنق الرحم."
+      },
+      {
+        qEn: "What does HMB stand for in fibroid symptoms?",
+        qAr: "ماذا يعني الاختصار HMB في أعراض الأورام الليفية؟",
+        options: [
+          { en: "Heavy Menstrual Bleeding", ar: "غزارة نزف الحيض", c: true },
+          { en: "High Muscle Bulk", ar: "كتلة عضلية عالية", c: false },
+          { en: "Hormonal Mood Balance", ar: "توازن المزاج الهرموني", c: false },
+          { en: "Low Blood Volume", ar: "انخفاض حجم الدم", c: false }
+        ],
+        expEn: "HMB stands for heavy menstrual bleeding, a common symptom of uterine fibroids.",
+        expAr: "يرمز HMB إلى غزارة نزف الحيض وهو من أبرز أعراض الأورام الليفية."
+      },
+      {
+        qEn: "Why do uterine fibroids cause urinary frequency?",
+        qAr: "لماذا تسبب الأورام الليفية الرحمية تكرار التبول؟",
+        options: [
+          { en: "Pressure on the bladder", ar: "الضغط على المثانة", c: true },
+          { en: "Increased water intake", ar: "زيادة شرب الماء", c: false },
+          { en: "Infection in the mouth", ar: "عدوى في الفم", c: false },
+          { en: "Estrogen deficiency", ar: "نقص الإستروجين", c: false }
+        ],
+        expEn: "Enlarged fibroids press on the bladder, causing urinary frequency.",
+        expAr: "تسبب الأورام الليفية تكرار التبول نتيجة الضغط على المثانة."
+      },
+      {
+        qEn: "Why do uterine fibroids cause constipation?",
+        qAr: "لماذا تسبب الأورام الليفية الرحمية الإمساك؟",
+        options: [
+          { en: "Pressure on the rectum", ar: "الضغط على المستقيم", c: true },
+          { en: "Dehydration only", ar: "الجفاف فقط", c: false },
+          { en: "Loss of appetite", ar: "فقدان الشهية", c: false },
+          { en: "Kidney failure", ar: "فشل كلوي", c: false }
+        ],
+        expEn: "Pressure on the rectum causes constipation.",
+        expAr: "يحدث الإمساك بسبب ضغط الورم الليفي على المستقيم."
+      },
+      {
+        qEn: "Which medication is used medically to reduce heavy menstrual bleeding in fibroids?",
+        qAr: "أي دواء يُستخدم لتقليل غزارة نزف الحيض في الأورام الليفية؟",
+        options: [
+          { en: "Tranexamic acid", ar: "حمض الترانيكساميك", c: true },
+          { en: "Doxycycline", ar: "الدوكسيسيكلين", c: false },
+          { en: "Insulin", ar: "الإنسولين", c: false },
+          { en: "Oxytocin", ar: "الأوكسيتوسين", c: false }
+        ],
+        expEn: "Tranexamic acid is used to reduce heavy menstrual bleeding.",
+        expAr: "يُستخدم حمض الترانيكساميك لتقليل غزارة نزف الحيض."
+      },
+      {
+        qEn: "What is Myomectomy?",
+        qAr: "ما المقصود بعملية استئصال الورم العضلي (Myomectomy)؟",
+        options: [
+          { en: "Removal of fibroids while preserving the uterus", ar: "إزالة الأورام الليفية مع الحفاظ على الرحم", c: true },
+          { en: "Complete removal of the uterus", ar: "إزالة الرحم بالكامل", c: false },
+          { en: "Removal of the ovary", ar: "استئصال المبيض", c: false },
+          { en: "Blocking the bladder", ar: "إغلاق المثانة", c: false }
+        ],
+        expEn: "Myomectomy surgically removes fibroids while preserving the uterus.",
+        expAr: "استئصال الورم العضلي يعني إزالة الأورام الليفية مع الحفاظ على الرحم."
+      },
+      {
+        qEn: "What is Hysterectomy?",
+        qAr: "ما المقصود بعملية استئصال الرحم (Hysterectomy)؟",
+        options: [
+          { en: "Removal of the uterus", ar: "إزالة الرحم", c: true },
+          { en: "Removal of fibroids only", ar: "إزالة الأورام الليفية فقط", c: false },
+          { en: "Artery embolization", ar: "انصمام الشريان", c: false },
+          { en: "Pelvic exercise", ar: "تمرين الحوض", c: false }
+        ],
+        expEn: "Hysterectomy is the surgical removal of the uterus.",
+        expAr: "استئصال الرحم هو الإزالة الجراحية للرحم."
+      },
+      {
+        qEn: "What is Uterine Artery Embolization (UAE)?",
+        qAr: "ما المقصود بانصمام الشريان الرحمي (UAE)؟",
+        options: [
+          { en: "A minimally invasive procedure reducing blood supply to fibroids", ar: "إجراء طفيف التوغل يقلل إمداد الأورام الليفية بالدم", c: true },
+          { en: "Open abdominal hysterectomy", ar: "استئصال كامل للرحم عبر فتح البطن", c: false },
+          { en: "Oral hormone pill", ar: "حبوب هرمونية فموية", c: false },
+          { en: "Ultrasound scan", ar: "تصوير بالموجات فوق الصوتية", c: false }
+        ],
+        expEn: "UAE is a minimally invasive procedure that reduces blood supply to fibroids.",
+        expAr: "انصمام الشريان الرحمي إجراء طفيف التوغل يقلل تدفق الدم للأورام الليفية."
+      },
+      {
+        qEn: "Which signs of anemia should nurses monitor in patients with uterine fibroids?",
+        qAr: "ما علامات فقر الدم التي يجب على التمريض مراقبتها عند مريضات الأورام الليفية؟",
+        options: [
+          { en: "Fatigue, pallor, and dizziness", ar: "التعب، الشحوب، والدوخة", c: true },
+          { en: "High fever and rash", ar: "الحمى العالية والطفح", c: false },
+          { en: "Constipation only", ar: "الإمساك فقط", c: false },
+          { en: "Hot flushes only", ar: "الهبات الساخنة فقط", c: false }
+        ],
+        expEn: "Monitor vital signs and anemia signs such as fatigue, pallor, and dizziness.",
+        expAr: "تجب مراقبة علامات فقر الدم مثل التعب والشحوب والدوخة بسبب النزف الغزير."
+      },
+      {
+        qEn: "Which imaging tools are used to diagnose uterine fibroids?",
+        qAr: "ما أدوات التصوير المستخدمة لتشخيص الأورام الليفية الرحمية؟",
+        options: [
+          { en: "Ultrasound and MRI", ar: "الموجات فوق الصوتية والرنين المغناطيسي (MRI)", c: true },
+          { en: "Chest X-ray only", ar: "أشعة الصدر فقط", c: false },
+          { en: "ECG", ar: "تخطيط القلب", c: false },
+          { en: "Bone scan", ar: "مسح العظام", c: false }
+        ],
+        expEn: "Diagnosis relies on history, pelvic exam, ultrasound, and MRI.",
+        expAr: "يُستخدم التاريخ المرضي وفحص الحوض والموجات فوق الصوتية والرنين المغناطيسي."
+      },
+      {
+        qEn: "Which hormone-based medication class reduces fibroid symptoms?",
+        qAr: "أي فئة دوائية تعتمد على الهرمونات تُستخدم لتقليل أعراض الأورام الليفية؟",
+        options: [
+          { en: "GnRH-based medications", ar: "أدوية تعتمد على هرمون GnRH", c: true },
+          { en: "Antibiotics", ar: "المضادات الحيوية", c: false },
+          { en: "Antivirals", ar: "مضادات الفيروسات", c: false },
+          { en: "Antifungals", ar: "مضادات الفطريات", c: false }
+        ],
+        expEn: "GnRH-based medications are used medically to reduce fibroid symptoms.",
+        expAr: "تُستخدم أدوية GnRH لتقليل أعراض الأورام الليفية."
+      },
+      {
+        qEn: "What reproductive complications can uterine fibroids cause?",
+        qAr: "ما المضاعفات الإنجابية التي قد تسببها الأورام الليفية الرحمية؟",
+        options: [
+          { en: "Infertility or miscarriage in some cases", ar: "العقم أو الإجهاض في بعض الحالات", c: true },
+          { en: "Hyperthyroidism", ar: "فرط نشاط الدرقية", c: false },
+          { en: "Asthma", ar: "الربو", c: false },
+          { en: "Diabetes", ar: "السكري", c: false }
+        ],
+        expEn: "Fibroids can cause infertility or miscarriage in some cases depending on size and location.",
+        expAr: "قد تسبب الأورام الليفية العقم أو الإجهاض في بعض الحالات."
+      },
+      {
+        qEn: "What determines whether symptoms occur in uterine fibroids?",
+        qAr: "على ماذا يعتمد ظهور الأعراض في الأورام الليفية الرحمية؟",
+        options: [
+          { en: "Size, number, and location of fibroids", ar: "حجم الأورام الليفية وعددها وموقعها", c: true },
+          { en: "Hair color", ar: "لون الشعر", c: false },
+          { en: "Blood group", ar: "فصيلة الدم", c: false },
+          { en: "Height only", ar: "الطول فقط", c: false }
+        ],
+        expEn: "When symptoms occur, they depend on size, number, and location.",
+        expAr: "تعتمد الأعراض على حجم الأورام وعددها وموقعها."
+      },
+      {
+        qEn: "Which medication class relieves menstrual pain in uterine fibroids?",
+        qAr: "أي فئة دوائية تُستخدم لتخفيف ألم الحيض في الأورام الليفية؟",
+        options: [
+          { en: "NSAIDs", ar: "مضادات الالتهاب غير الستيرويدية (NSAIDs)", c: true },
+          { en: "Diuretics", ar: "مدرات البول", c: false },
+          { en: "Steroids only", ar: "الستيرويدات فقط", c: false },
+          { en: "Laxatives", ar: "الملينات", c: false }
+        ],
+        expEn: "NSAIDs are used to relieve menstrual pain in fibroids.",
+        expAr: "تُستخدم مضادات الالتهاب غير الستيرويدية (NSAIDs) لتخفيف الألم."
+      },
+      {
+        qEn: "What should nurses monitor postoperatively after fibroid surgery?",
+        qAr: "ماذا يجب على التمريض مراقبته بعد عملية استئصال الأورام الليفية؟",
+        options: [
+          { en: "Bleeding and infection", ar: "النزف والعدوى", c: true },
+          { en: "Hair growth", ar: "نمو الشعر", c: false },
+          { en: "Tooth decay", ar: "تسوس الأسنان", c: false },
+          { en: "Hearing loss", ar: "فقدان السمع", c: false }
+        ],
+        expEn: "Postoperative care includes monitoring for bleeding and infection.",
+        expAr: "تشمل الرعاية بعد الجراحة مراقبة النزف وعلامات العدوى."
+      },
+      {
+        qEn: "Are many women with uterine fibroids asymptomatic?",
+        qAr: "هل توجد كثير من النساء المصابات بالأورام الليفية الرحمية بدون أعراض؟",
+        options: [
+          { en: "Yes, many women are asymptomatic", ar: "نعم، لا تظهر أعراض لدى كثير من النساء", c: true },
+          { en: "No, all women have severe pain", ar: "لا، جميع النساء يعانين من ألم شديد", c: false },
+          { en: "Only men get fibroids", ar: "الذكور فقط يصابون بها", c: false },
+          { en: "Symptoms always start at birth", ar: "الأعراض تبدأ عند الولادة دائماً", c: false }
+        ],
+        expEn: "Many women with uterine fibroids have no symptoms.",
+        expAr: "كثير من النساء المصابات بالأورام الليفية لا تظهر عليهن أي أعراض."
+      }
+    ]
+  },
+  {
+    id: 6,
+    badge: "المحاضرة 6 | Lec 6",
+    titleAr: "هبوط الأعضاء التناسلية",
+    titleEn: "Genital Prolapse",
+    note: "",
+    questions: [
+      {
+        qEn: "What is genital prolapse?",
+        qAr: "ما تعريف هبوط الأعضاء التناسلية؟",
+        options: [
+          { en: "Downward displacement of pelvic organs into or through the vagina", ar: "الإزاحة للأسفل لأعضاء الحوض داخل المهبل أو عبره", c: true },
+          { en: "Inflammation of the cervix", ar: "التهاب عنق الرحم", c: false },
+          { en: "Absence of menstruation", ar: "انقطاع الحيض", c: false },
+          { en: "Benign tumor of the uterus", ar: "ورم حميد في الرحم", c: false }
+        ],
+        expEn: "Genital prolapse is downward displacement due to weakness of pelvic floor muscles and ligaments.",
+        expAr: "هو نزول عضو أو أكثر من أعضاء الحوض بسبب ضعف عضلات قاع الحوض والأربطة الداعمة."
+      },
+      {
+        qEn: "What is Cystocele?",
+        qAr: "ما المقصود بالقيلة المثانية (Cystocele)؟",
+        options: [
+          { en: "Prolapse of the urinary bladder into the anterior vaginal wall", ar: "هبوط المثانة البولية إلى الجدار الأمامي للمهبل", c: true },
+          { en: "Prolapse of the rectum", ar: "هبوط المستقيم", c: false },
+          { en: "Herniation of the small intestine", ar: "فتق الأمعاء الدقيقة", c: false },
+          { en: "Prolapse of the uterus", ar: "هبوط الرحم", c: false }
+        ],
+        expEn: "Cystocele is prolapse of the urinary bladder into the anterior vaginal wall.",
+        expAr: "القيلة المثانية هي هبوط المثانة البولية في الجدار الأمامي للمهبل."
+      },
+      {
+        qEn: "What is Rectocele?",
+        qAr: "ما المقصود بالقيلة المستقيمية (Rectocele)؟",
+        options: [
+          { en: "Prolapse of the rectum into the posterior vaginal wall", ar: "هبوط المستقيم إلى الجدار الخلفي للمهبل", c: true },
+          { en: "Prolapse of the bladder", ar: "هبوط المثانة", c: false },
+          { en: "Prolapse of the urethra", ar: "هبوط الإحليل", c: false },
+          { en: "Descent of the upper vagina", ar: "نزول الجزء العلوي من المهبل", c: false }
+        ],
+        expEn: "Rectocele is bulging of the rectum into the posterior vaginal wall.",
+        expAr: "القيلة المستقيمية هي هبوط المستقيم نحو الجدار الخلفي للمهبل."
+      },
+      {
+        qEn: "What is Urethrocele?",
+        qAr: "ما المقصود بالقيلة الإحليلية (Urethrocele)؟",
+        options: [
+          { en: "Prolapse of the urethra into the anterior vaginal wall", ar: "هبوط الإحليل إلى الجدار الأمامي للمهبل", c: true },
+          { en: "Prolapse of the small intestine", ar: "هبوط الأمعاء الدقيقة", c: false },
+          { en: "Prolapse of the cervix", ar: "هبوط عنق الرحم", c: false },
+          { en: "Prolapse of the ovary", ar: "هبوط المبيض", c: false }
+        ],
+        expEn: "Urethrocele is prolapse of the urethra into the anterior vaginal wall.",
+        expAr: "القيلة الإحليلية هي هبوط الإحليل في الجدار الأمامي للمهبل."
+      },
+      {
+        qEn: "What is Enterocele?",
+        qAr: "ما المقصود بالقيلة المعوية (Enterocele)؟",
+        options: [
+          { en: "Herniation of the small intestine into the upper vaginal wall", ar: "فتق الأمعاء الدقيقة إلى الجدار العلوي للمهبل", c: true },
+          { en: "Prolapse of the bladder", ar: "هبوط المثانة", c: false },
+          { en: "Prolapse of the rectum", ar: "هبوط المستقيم", c: false },
+          { en: "Prolapse of the urethra", ar: "هبوط الإحليل", c: false }
+        ],
+        expEn: "Enterocele is herniation of the small intestine into the upper posterior vaginal wall.",
+        expAr: "القيلة المعوية هي فتق الأمعاء الدقيقة نحو الجدار العلوي للمهبل."
+      },
+      {
+        qEn: "Vaginal vault prolapse usually follows which surgery?",
+        qAr: "هبوط قبة المهبل يحدث عادةً بعد أي عملية جراحية؟",
+        options: [
+          { en: "Hysterectomy", ar: "استئصال الرحم", c: true },
+          { en: "Appendectomy", ar: "استئصال الزائدة", c: false },
+          { en: "Tonsillectomy", ar: "استئصال اللوزتين", c: false },
+          { en: "Cholecystectomy", ar: "استئصال المرارة", c: false }
+        ],
+        expEn: "Vaginal vault prolapse is descent of the upper vagina, usually after hysterectomy.",
+        expAr: "يحدث هبوط قبة المهبل عادةً بعد عملية استئصال الرحم."
+      },
+      {
+        qEn: "In First Degree uterine prolapse, where is the cervix?",
+        qAr: "في الدرجة الأولى من هبوط الرحم، أين يقع عنق الرحم؟",
+        options: [
+          { en: "Descends within the vagina, does not reach the opening", ar: "ينزل داخل المهبل دون الوصول إلى الفتحة", c: true },
+          { en: "Completely outside the vagina", ar: "خارج فتحة المهبل بالكامل", c: false },
+          { en: "At the introitus", ar: "عند فتحة المهبل", c: false },
+          { en: "Normal height", ar: "في مكانه الطبيعي", c: false }
+        ],
+        expEn: "First degree: cervix descends inside the vagina without reaching the vaginal opening.",
+        expAr: "الدرجة الأولى: ينزل عنق الرحم داخل المهبل دون الوصول لفتحته."
+      },
+      {
+        qEn: "What is Third Degree uterine prolapse also called?",
+        qAr: "بماذا تُسمى الدرجة الثالثة (السقوط الكامل) من هبوط الرحم؟",
+        options: [
+          { en: "Procidentia", ar: "السقوط الكامل (Procidentia)", c: true },
+          { en: "Menarche", ar: "بدء الحيض", c: false },
+          { en: "Dysmenorrhea", ar: "عسر الطمث", c: false },
+          { en: "Leiomyoma", ar: "الورم العضلي", c: false }
+        ],
+        expEn: "Third degree (Procidentia) is complete prolapse of the uterus outside the vaginal opening.",
+        expAr: "الدرجة الثالثة تُسمى السقوط الكامل (Procidentia) حيث يبرز الرحم بالكامل خارج المهبل."
+      },
+      {
+        qEn: "In Second Degree uterine prolapse, the cervix descends to the:",
+        qAr: "في الدرجة الثانية من هبوط الرحم، ينزل عنق الرحم إلى:",
+        options: [
+          { en: "Vaginal opening (introitus)", ar: "فتحة المهبل (المدخل)", c: true },
+          { en: "Abdominal wall", ar: "جدار البطن", c: false },
+          { en: "Completely outside the body", ar: "خارج الجسم بالكامل", c: false },
+          { en: "Rectum", ar: "المستقيم", c: false }
+        ],
+        expEn: "Second degree reaches the vaginal opening (introitus).",
+        expAr: "في الدرجة الثانية يصل عنق الرحم إلى فتحة المهبل (المدخل)."
+      },
+      {
+        qEn: "Which of the following is a major risk factor for genital prolapse?",
+        qAr: "أي مما يلي يُعد عامل خطر رئيسي لهبوط الأعضاء التناسلية؟",
+        options: [
+          { en: "Multiple vaginal deliveries (high parity)", ar: "تعدد الولادات المهبلية", c: true },
+          { en: "Young age", ar: "صغر السن", c: false },
+          { en: "Regular Kegel exercises", ar: "ممارسة تمارين كيجل", c: false },
+          { en: "High-fiber diet", ar: "الغذاء الغني بالألياف", c: false }
+        ],
+        expEn: "High parity, difficult childbirth, menopause, obesity, and chronic cough increase risk.",
+        expAr: "تعدد الولادات المهبلية والولادة العسيرة والسمنة والسعال المزمن تزيد من الخطر."
+      },
+      {
+        qEn: "When do genital prolapse symptoms usually worsen?",
+        qAr: "متى تزداد أعراض هبوط الأعضاء التناسلية سوءاً عادةً؟",
+        options: [
+          { en: "At the end of the day", ar: "في نهاية اليوم", c: true },
+          { en: "Immediately after waking up", ar: "بعد الاستيقاظ مباشرة", c: false },
+          { en: "During sleep", ar: "أثناء النوم", c: false },
+          { en: "Only in winter", ar: "في الشتاء فقط", c: false }
+        ],
+        expEn: "Symptoms usually worsen at the end of the day and after prolonged standing.",
+        expAr: "تزداد الأعراض سوءاً عادةً في نهاية اليوم وبعد الوقوف الطويل."
+      },
+      {
+        qEn: "Which main symptoms are associated with Rectocele?",
+        qAr: "ما الأعراض الرئيسية المرتبطة بالقيلة المستقيمية (Rectocele)؟",
+        options: [
+          { en: "Constipation, difficulty passing stool, manual assistance", ar: "الإمساك وصعوبة الإخراج والحاجة لمساعدة يدوية", c: true },
+          { en: "Incomplete bladder emptying", ar: "عدم اكتمال تفريغ المثانة", c: false },
+          { en: "Hot flushes", ar: "الهبات الساخنة", c: false },
+          { en: "Breast tenderness", ar: "ألم الثدي", c: false }
+        ],
+        expEn: "Rectocele causes constipation, difficulty passing stool, and need for manual assistance.",
+        expAr: "تسبب القيلة المستقيمية الإمساك وصعوبة الإخراج وقد تحتاج لمساعدة يدوية."
+      },
+      {
+        qEn: "Which symptoms are associated with Cystocele?",
+        qAr: "ما الأعراض المرتبطة بالقيلة المثانية (Cystocele)؟",
+        options: [
+          { en: "Incomplete bladder emptying, repeated urination, UTIs", ar: "عدم اكتمال تفريغ المثانة وتكرار التبول والالتهابات البولية", c: true },
+          { en: "Constipation only", ar: "الإمساك فقط", c: false },
+          { en: "Coughing blood", ar: "سعال مدمى", c: false },
+          { en: "Memory loss", ar: "فقدان الذاكرة", c: false }
+        ],
+        expEn: "Cystocele causes incomplete emptying, frequent urination, and urinary infections.",
+        expAr: "تسبب القيلة المثانية عدم اكتمال تفريغ المثانة وتكرار التبول والتهابات المسالك البولية."
+      },
+      {
+        qEn: "What is the POP-Q assessment?",
+        qAr: "ما المقصود بنظام التقييم POP-Q؟",
+        options: [
+          { en: "A standardized system to determine extent of pelvic organ prolapse", ar: "نظام موحّد لتحديد مدى هبوط أعضاء الحوض", c: true },
+          { en: "A blood test for anemia", ar: "فحص دم لفقر الدم", c: false },
+          { en: "A surgical stitch", ar: "غرزة جراحية", c: false },
+          { en: "An antibiotic regimen", ar: "خطة مضاد حيوي", c: false }
+        ],
+        expEn: "POP-Q is a standardized system used to quantify pelvic organ prolapse.",
+        expAr: "POP-Q هو نظام موحّد يُستخدم لتحديد مدى هبوط أعضاء الحوض."
+      },
+      {
+        qEn: "Which conservative exercise strengthens pelvic floor muscles?",
+        qAr: "أي تمرين تحفظي يقوّي عضلات قاع الحوض؟",
+        options: [
+          { en: "Kegel exercises", ar: "تمارين كيجل (Kegel)", c: true },
+          { en: "Heavy weightlifting", ar: "رفع الأثقال الثقيلة", c: false },
+          { en: "Excessive straining", ar: "الإجهاد المفرط", c: false },
+          { en: "Sprinting", ar: "الركض السريع", c: false }
+        ],
+        expEn: "Pelvic floor muscle (Kegel) exercises are a cornerstone of conservative management.",
+        expAr: "تمارين كيجل من أهم وسائل التدبير التحفظي لدعم قاع الحوض."
+      },
+      {
+        qEn: "What is a vaginal pessary used for?",
+        qAr: "ما وظيفة الحلقة المهبلية (Pessary)؟",
+        options: [
+          { en: "To support the pelvic organs", ar: "لدعم أعضاء الحوض", c: true },
+          { en: "To induce menstruation", ar: "لتحفيز الحيض", c: false },
+          { en: "To cure HIV", ar: "لعلاج فيروس HIV", c: false },
+          { en: "To treat anemia", ar: "لعلاج فقر الدم", c: false }
+        ],
+        expEn: "A vaginal pessary supports the prolapsed pelvic organs conservatively.",
+        expAr: "تُستخدم الحلقة المهبلية لدعم أعضاء الحوض الهابطة تحفظياً."
+      },
+      {
+        qEn: "Which surgical repair is performed for Cystocele?",
+        qAr: "أي ترميم جراحي يُجرى لعلاج القيلة المثانية (Cystocele)؟",
+        options: [
+          { en: "Anterior vaginal wall repair", ar: "ترميم الجدار المهبلي الأمامي", c: true },
+          { en: "Posterior vaginal wall repair", ar: "ترميم الجدار المهبلي الخلفي", c: false },
+          { en: "Oophorectomy", ar: "استئصال المبيض", c: false },
+          { en: "Appendectomy", ar: "استئصال الزائدة", c: false }
+        ],
+        expEn: "Anterior vaginal wall repair treats cystocele; posterior repair treats rectocele.",
+        expAr: "ترميم الجدار الأمامي يعالج القيلة المثانية، والخلفي يعالج القيلة المستقيمية."
+      },
+      {
+        qEn: "Which surgical repair is performed for Rectocele?",
+        qAr: "أي ترميم جراحي يُجرى لعلاج القيلة المستقيمية (Rectocele)؟",
+        options: [
+          { en: "Posterior vaginal wall repair", ar: "ترميم الجدار المهبلي الخلفي", c: true },
+          { en: "Anterior vaginal wall repair", ar: "ترميم الجدار المهبلي الأمامي", c: false },
+          { en: "Myomectomy", ar: "استئصال الورم العضلي", c: false },
+          { en: "UAE", ar: "انصمام الشريان الرحمي", c: false }
+        ],
+        expEn: "Posterior vaginal wall repair is used for rectocele.",
+        expAr: "ترميم الجدار المهبلي الخلفي يُستخدم لعلاج القيلة المستقيمية."
+      },
+      {
+        qEn: "Why is a high-fiber diet encouraged in nursing care for genital prolapse?",
+        qAr: "لماذا يُشجع النظام الغذائي الغني بالألياف في رعاية هبوط الأعضاء التناسلية؟",
+        options: [
+          { en: "To prevent constipation and straining", ar: "للوقاية من الإمساك والإجهاد", c: true },
+          { en: "To increase pelvic pressure", ar: "لزيادة الضغط في الحوض", c: false },
+          { en: "To cause diarrhea", ar: "لإحداث الإسهال", c: false },
+          { en: "To lower estrogen", ar: "لخفض الإستروجين", c: false }
+        ],
+        expEn: "High-fiber diet and fluids prevent constipation and excessive straining.",
+        expAr: "الألياف والسوائل تقي من الإمساك الذي يزيد الضغط داخل البطن ويفاقم الهبوط."
+      },
+      {
+        qEn: "What is the purpose of the straining test during diagnosis?",
+        qAr: "ما الغرض من اختبار الزحر أثناء تشخيص الهبوط؟",
+        options: [
+          { en: "To ask the patient to bear down and demonstrate the prolapse", ar: "مطالبة المريضة بالدفع للأسفل لإظهار الهبوط", c: true },
+          { en: "To test kidney function", ar: "لفحص وظائف الكلى", c: false },
+          { en: "To measure hemoglobin", ar: "لقياس الهيموغلوبين", c: false },
+          { en: "To check blood pressure", ar: "لقياس ضغط الدم", c: false }
+        ],
+        expEn: "The straining test demonstrates the extent of prolapse when bearing down.",
+        expAr: "يُطلب من المريضة الزحر لإظهار مدى هبوط الأعضاء التناسلية."
+      },
+      {
+        qEn: "Which medication may improve vaginal tissue health in selected postmenopausal women with prolapse?",
+        qAr: "أي دواء يمكن استخدامه لتحسين صحة النسيج المهبلي لدى نساء منتقيات بعد سن اليأس؟",
+        options: [
+          { en: "Vaginal estrogen", ar: "الإستروجين المهبلي", c: true },
+          { en: "Ibuprofen", ar: "الإيبوبروفين", c: false },
+          { en: "Tranexamic acid", ar: "حمض الترانيكساميك", c: false },
+          { en: "Ceftriaxone", ar: "السيفترياكسون", c: false }
+        ],
+        expEn: "Vaginal estrogen may be used in selected postmenopausal women to improve tissue health.",
+        expAr: "يمكن استخدام الإستروجين المهبلي لتحسين صحة النسيج المهبلي بعد سن اليأس."
+      },
+      {
+        qEn: "What should patients with genital prolapse avoid?",
+        qAr: "ماذا يجب على مريضات هبوط الأعضاء التناسلية تجنبه؟",
+        options: [
+          { en: "Heavy lifting and excessive straining", ar: "رفع الأحمال الثقيلة والإجهاد المفرط", c: true },
+          { en: "Drinking adequate fluids", ar: "شرب كمية كافية من السوائل", c: false },
+          { en: "Kegel exercises", ar: "تمارين كيجل", c: false },
+          { en: "Perineal hygiene", ar: "نظافة العجان", c: false }
+        ],
+        expEn: "Avoid heavy lifting and excessive straining to reduce intra-abdominal pressure.",
+        expAr: "يجب تجنب رفع الأحمال الثقيلة والإجهاد المفرط لتقليل الضغط داخل البطن."
+      },
+      {
+        qEn: "Why is urinalysis ordered in genital prolapse?",
+        qAr: "لماذا يُطلب تحليل البول في حالات هبوط الأعضاء التناسلية؟",
+        options: [
+          { en: "To identify urinary tract infection when suspected", ar: "للتعرف على التهاب المسالك البولية عند الاشتباه به", c: true },
+          { en: "To check for fibroids", ar: "للكشف عن الأورام الليفية", c: false },
+          { en: "To measure estrogen", ar: "لقياس الإستروجين", c: false },
+          { en: "To diagnose HIV", ar: "لتشخيص HIV", c: false }
+        ],
+        expEn: "Urinalysis helps identify suspected urinary tract infections.",
+        expAr: "يُجرى تحليل البول للكشف عن التهاب المسالك البولية عند الاشتباه به."
+      },
+      {
+        qEn: "Chronic cough increases the risk of prolapse because it causes:",
+        qAr: "يزيد السعال المزمن من خطر الهبوط لأنه يسبب:",
+        options: [
+          { en: "Increased intra-abdominal pressure", ar: "زيادة الضغط داخل البطن", c: true },
+          { en: "Weight loss", ar: "فقدان الوزن", c: false },
+          { en: "High estrogen", ar: "ارتفاع الإستروجين", c: false },
+          { en: "Low blood pressure", ar: "انخفاض ضغط الدم", c: false }
+        ],
+        expEn: "Chronic cough, constipation, and obesity increase intra-abdominal pressure.",
+        expAr: "السعال المزمن والإمساك والسمنة ترفع الضغط داخل البطن وتضعف قاع الحوض."
+      },
+      {
+        qEn: "Which symptom is characteristic of Urethrocele?",
+        qAr: "أي عرض يميز القيلة الإحليلية (Urethrocele)؟",
+        options: [
+          { en: "Urinary symptoms and sometimes stress incontinence", ar: "أعراض بولية وأحياناً سلس البول الإجهادي", c: true },
+          { en: "Constipation needing manual help", ar: "إمساك يحتاج لمساعدة يدوية", c: false },
+          { en: "Mouth ulcers", ar: "تقرحات الفم", c: false },
+          { en: "Night sweats", ar: "تعرق ليلي", c: false }
+        ],
+        expEn: "Urethrocele causes urinary symptoms and sometimes stress incontinence.",
+        expAr: "تسبب القيلة الإحليلية أعراضاً بولية وأحياناً سلس البول الإجهادي."
+      }
+    ]
+  },
+  {
+    id: 7,
+    badge: "المحاضرة 7 | Lec 7",
+    titleAr: "سن اليأس (انقطاع الطمث)",
+    titleEn: "Menopause",
+    note: "",
+    questions: [
+      {
+        qEn: "How is menopause clinically diagnosed?",
+        qAr: "كيف يُشخّص سن اليأس (انقطاع الطمث) سريرياً؟",
+        options: [
+          { en: "After 12 consecutive months without menstruation", ar: "بعد 12 شهراً متتالياً دون طمث", c: true },
+          { en: "After 3 months without menstruation", ar: "بعد 3 أشهر دون طمث", c: false },
+          { en: "After 6 months without menstruation", ar: "بعد 6 أشهر دون طمث", c: false },
+          { en: "After 1 missed cycle", ar: "بعد غياب دورة واحدة", c: false }
+        ],
+        expEn: "Menopause is diagnosed after 12 consecutive months without menstruation.",
+        expAr: "يُشخّص سن اليأس بعد مرور 12 شهراً متتالياً دون حيض."
+      },
+      {
+        qEn: "At what age range does menopause usually occur?",
+        qAr: "في أي فئة عمرية يحدث سن اليأس عادةً؟",
+        options: [
+          { en: "45–55 years", ar: "45–55 سنة", c: true },
+          { en: "25–35 years", ar: "25–35 سنة", c: false },
+          { en: "60–75 years", ar: "60–75 سنة", c: false },
+          { en: "30–40 years", ar: "30–40 سنة", c: false }
+        ],
+        expEn: "Menopause usually occurs between 45 and 55 years of age.",
+        expAr: "يحدث سن اليأس عادةً بين عمر 45 و55 سنة."
+      },
+      {
+        qEn: "What is Perimenopause?",
+        qAr: "ما المقصود بفترة ما حول سن اليأس (Perimenopause)؟",
+        options: [
+          { en: "The transitional period before menopause with irregular cycles", ar: "الفترة الانتقالية قبل سن اليأس المتميزة باضطراب الدورات", c: true },
+          { en: "The first menstrual period", ar: "أول دورة شهرية", c: false },
+          { en: "Pregnancy period", ar: "فترة الحمل", c: false },
+          { en: "Postpartum period", ar: "فترة ما بعد الولادة", c: false }
+        ],
+        expEn: "Perimenopause is the transitional period before menopause with hormonal fluctuations and irregular cycles.",
+        expAr: "ما حول سن اليأس هي الفترة الانتقالية التي تسبق سن اليأس وتتميز بتذبذب الهرمونات."
+      },
+      {
+        qEn: "What happens to estrogen and progesterone levels during menopause?",
+        qAr: "ماذا يحدث لمستويات الإستروجين والبروجستيرون في سن اليأس؟",
+        options: [
+          { en: "They decrease due to reduced ovarian function", ar: "تنخفض بسبب انخفاض وظيفة المبيض", c: true },
+          { en: "They rise sharply", ar: "ترتفع بشدة", c: false },
+          { en: "They remain unchanged", ar: "تبقى ثابتة", c: false },
+          { en: "Only progesterone increases", ar: "يزداد البروجستيرون فقط", c: false }
+        ],
+        expEn: "Estrogen and progesterone decrease due to loss of ovarian follicular activity.",
+        expAr: "ينخفض الإستروجين والبروجستيرون بسبب فقدان النشاط الجريبي للمبيض."
+      },
+      {
+        qEn: "Which of the following is a Vasomotor symptom of menopause?",
+        qAr: "أي مما يلي يُعد من الأعراض الوعائية الحركية لسن اليأس؟",
+        options: [
+          { en: "Hot flushes and night sweats", ar: "الهبات الساخنة والتعرق الليلي", c: true },
+          { en: "Vaginal dryness", ar: "جفاف المهبل", c: false },
+          { en: "Breast atrophy", ar: "ضمور الثدي", c: false },
+          { en: "Memory loss", ar: "ضعف الذاكرة", c: false }
+        ],
+        expEn: "Vasomotor symptoms include hot flushes, night sweats, and sleep disturbances.",
+        expAr: "تشمل الأعراض الوعائية الحركية الهبات الساخنة والتعرق الليلي واضطرابات النوم."
+      },
+      {
+        qEn: "What are the two major long-term consequences of menopause?",
+        qAr: "ما العاقبتان الرئيسيتان بعيدتا المدى لسن اليأس؟",
+        options: [
+          { en: "Osteoporosis and cardiovascular diseases", ar: "هشاشة العظام وأمراض القلب والأوعية الدموية", c: true },
+          { en: "Appendicitis and asthma", ar: "التهاب الزائدة والربو", c: false },
+          { en: "Malaria and anemia", ar: "الملاريا وفقر الدم", c: false },
+          { en: "Cervicitis and HIV", ar: "التهاب عنق الرحم وHIV", c: false }
+        ],
+        expEn: "Long-term consequences include osteoporosis and cardiovascular diseases.",
+        expAr: "تشمل العواقب بعيدة المدى هشاشة العظام وأمراض القلب والأوعية الدموية."
+      },
+      {
+        qEn: "Which Hormone Replacement Therapy (HRT) is given to women who have undergone hysterectomy?",
+        qAr: "أي علاج هرموني تعويضي (HRT) يُعطى للنساء اللواتي خضعن لاستئصال الرحم؟",
+        options: [
+          { en: "Estrogen only", ar: "الإستروجين فقط", c: true },
+          { en: "Progestogen only", ar: "البروجستوجين فقط", c: false },
+          { en: "Estrogen + Testosterone", ar: "إستروجين + تستوستيرون", c: false },
+          { en: "No hormones ever", ar: "لا يُعطى أي هرمون", c: false }
+        ],
+        expEn: "Estrogen only is used for women without a uterus (post-hysterectomy).",
+        expAr: "يُعطى الإستروجين فقط للنساء اللواتي خضعن لاستئصال الرحم."
+      },
+      {
+        qEn: "Why is progestogen added to estrogen in HRT for women with an intact uterus?",
+        qAr: "لماذا يُضاف البروجستوجين إلى الإستروجين في HRT للنساء ذوات الرحم السليم؟",
+        options: [
+          { en: "To protect against endometrial hyperplasia and cancer", ar: "للوقاية من فرط تنسج بطانة الرحم والسرطان", c: true },
+          { en: "To cause hot flushes", ar: "لإحداث الهبات الساخنة", c: false },
+          { en: "To induce menopause earlier", ar: "لتسريع سن اليأس", c: false },
+          { en: "To prevent hair growth", ar: "لمنع نمو الشعر", c: false }
+        ],
+        expEn: "Estrogen + progestogen protects women with an intact uterus against endometrial hyperplasia and cancer.",
+        expAr: "يحمي البروجستوجين بطانة الرحم من فرط التنسج والسرطان عند النساء ذوات الرحم السليم."
+      },
+      {
+        qEn: "Which nutrients are essential for bone health in menopause?",
+        qAr: "ما العنصران الغذائيان الأساسيان لصحة العظام في سن اليأس؟",
+        options: [
+          { en: "Calcium and vitamin D", ar: "الكالسيوم وفيتامين D", c: true },
+          { en: "Sodium and sugar", ar: "الصوديوم والسكر", c: false },
+          { en: "Fat and caffeine", ar: "الدهون والكافيين", c: false },
+          { en: "Iron only", ar: "الحديد فقط", c: false }
+        ],
+        expEn: "A balanced diet rich in calcium and vitamin D protects against osteoporosis.",
+        expAr: "الغذاء الغني بالكالسيوم وفيتامين D ضروري للوقاية من هشاشة العظام."
+      },
+      {
+        qEn: "Which type of exercise is encouraged for bone health in menopause?",
+        qAr: "أي نوع من التمارين يُشجع عليه لصحة العظام في سن اليأس؟",
+        options: [
+          { en: "Weight-bearing exercises", ar: "تمارين تحمل الوزن", c: true },
+          { en: "Complete bed rest", ar: "الراحة التامة في الفراش", c: false },
+          { en: "Sitting all day", ar: "الجلوس طوال اليوم", c: false },
+          { en: "No movement", ar: "عدم الحركة", c: false }
+        ],
+        expEn: "Weight-bearing exercises strengthen bones and reduce osteoporosis risk.",
+        expAr: "تمارين تحمل الوزن تحافظ على كثافة العظام وتقلل خطر الهشاشة."
+      },
+      {
+        qEn: "What non-hormonal product is recommended for vaginal dryness?",
+        qAr: "ما المنتج غير الهرموني الموصى به لعلاج جفاف المهبل؟",
+        options: [
+          { en: "Vaginal moisturizers or lubricants", ar: "مرطّبات أو مزلقات مهبلية", c: true },
+          { en: "Scented soaps", ar: "الصابون المعطر", c: false },
+          { en: "Alcohol wipes", ar: "مناديل الكحول", c: false },
+          { en: "Hot water compresses", ar: "كمادات ماء ساخن", c: false }
+        ],
+        expEn: "Vaginal moisturizers or lubricants help relieve vaginal dryness.",
+        expAr: "تُستخدم المرطّبات أو المزلقات المهبلية لتخفيف جفاف المهبل."
+      },
+      {
+        qEn: "How do menstrual cycles typically change during the transition to menopause?",
+        qAr: "كيف تتغير الدورات الشهرية عادةً في مرحلة الانتقال إلى سن اليأس؟",
+        options: [
+          { en: "Initially shorter, then longer and irregular", ar: "أقصر في البداية ثم أطول وغير منتظمة", c: true },
+          { en: "Always exactly 28 days", ar: "ثابتة على 28 يوماً دائماً", c: false },
+          { en: "Stop immediately in one day", ar: "تتوقف فجأة في يوم واحد", c: false },
+          { en: "Never change", ar: "لا تتغير أبداً", c: false }
+        ],
+        expEn: "Cycles may initially become shorter, followed by longer and irregular cycles.",
+        expAr: "قد تصبح الدورات أقصر في البداية ثم تتبعها دورات أطول وغير منتظمة."
+      },
+      {
+        qEn: "What happens to androgens during menopause?",
+        qAr: "ماذا يحدث للأندروجينات في سن اليأس؟",
+        options: [
+          { en: "Gradually decline, though some testosterone continues", ar: "تنخفض تدريجياً مع استمرار إنتاج بعض التستوستيرون", c: true },
+          { en: "Increase dramatically", ar: "تزداد بشدة", c: false },
+          { en: "Disappear instantaneously", ar: "تختفي فوراً", c: false },
+          { en: "Convert into prolactin", ar: "تتحول إلى برولاكتين", c: false }
+        ],
+        expEn: "Androgens gradually decline, although some testosterone production continues.",
+        expAr: "تنخفض الأندروجينات تدريجياً مع استمرار إنتاج بعض التستوستيرون."
+      },
+      {
+        qEn: "Which psychological symptoms can occur in menopause?",
+        qAr: "أي أعراض نفسية قد تحدث في سن اليأس؟",
+        options: [
+          { en: "Anxiety, irritability, depressive mood, poor concentration", ar: "القلق، سرعة الانفعال، مزاج اكتئابي، ضعف التركيز", c: true },
+          { en: "Increased appetite for ice only", ar: "شهية مفرطة للثلج فقط", c: false },
+          { en: "Enhanced memory always", ar: "تحسن دائم في الذاكرة", c: false },
+          { en: "Extreme happiness only", ar: "سعادة مفرطة فقط", c: false }
+        ],
+        expEn: "Psychological symptoms include anxiety, mood swings, irritability, depression, and memory difficulties.",
+        expAr: "تشمل الأعراض النفسية القلق وتقلبات المزاج والاكتئاب وضعف التركيز والذاكرة."
+      },
+      {
+        qEn: "Which environmental measure helps relieve hot flushes?",
+        qAr: "أي إجراء بيئي يساعد على تخفيف الهبات الساخنة؟",
+        options: [
+          { en: "Comfortable clothing and a cool environment", ar: "ملابس مريحة وتوفير بيئة باردة", c: true },
+          { en: "Heavy wool blankets", ar: "بطانيات صوفية ثقيلة", c: false },
+          { en: "Closed hot rooms", ar: "غرف مغلقة وحارة", c: false },
+          { en: "Smoking", ar: "التدخين", c: false }
+        ],
+        expEn: "Comfortable clothing, a cool environment, and adequate sleep help relieve symptoms.",
+        expAr: "يُوصى بملابس مريحة وبيئة باردة ونوم كافٍ لتخفيف الهبات الساخنة."
+      },
+      {
+        qEn: "Which physical change occurs in the skin during menopause?",
+        qAr: "أي تغير جسدي يحدث للجلد في سن اليأس؟",
+        options: [
+          { en: "Dry, thin skin", ar: "جلد جاف ورقيق", c: true },
+          { en: "Thick oily skin", ar: "جلد سميك ودهني", c: false },
+          { en: "Severe acne only", ar: "حب شباب شديد فقط", c: false },
+          { en: "Complete numbness", ar: "خدر تام", c: false }
+        ],
+        expEn: "Decreased estrogen leads to dry, thin skin.",
+        expAr: "يصبح الجلد جافاً ورقيقاً في سن اليأس."
+      },
+      {
+        qEn: "Which breast change is listed in menopause?",
+        qAr: "أي تغير في الثدي مذكور ضمن أعراض سن اليأس؟",
+        options: [
+          { en: "Breast atrophy and reduced breast density", ar: "ضمور الثدي وانخفاض كثافته", c: true },
+          { en: "Milk secretion", ar: "إفراز الحليب", c: false },
+          { en: "Severe growth spurt", ar: "طفرة نمو شديدة", c: false },
+          { en: "No change", ar: "لا يحدث أي تغير", c: false }
+        ],
+        expEn: "Breast atrophy and reduced density occur due to estrogen decline.",
+        expAr: "يحدث ضمور الثدي وانخفاض كثافته مع انخفاض الإستروجين."
+      },
+      {
+        qEn: "What lifestyle habit should be avoided in menopause?",
+        qAr: "أي عادة حياتية يجب تجنبها في سن اليأس؟",
+        options: [
+          { en: "Smoking", ar: "التدخين", c: true },
+          { en: "Physical activity", ar: "النشاط البدني", c: false },
+          { en: "Calcium intake", ar: "تناول الكالسيوم", c: false },
+          { en: "Good sleep habits", ar: "عادات النوم الجيدة", c: false }
+        ],
+        expEn: "Non-hormonal management includes avoiding smoking and maintaining a healthy weight.",
+        expAr: "يشمل التدبير غير الهرموني تجنب التدخين والحفاظ على وزن صحي."
+      },
+      {
+        qEn: "Which urinary symptom can occur in menopause?",
+        qAr: "أي عرض بولي قد يحدث في سن اليأس؟",
+        options: [
+          { en: "Urinary frequency, urgency, incontinence, and recurrent UTIs", ar: "تكرار وإلحاح وسلس البول والتهابات متكررة", c: true },
+          { en: "Complete kidney shutdown", ar: "توقف الكلى التام", c: false },
+          { en: "Green urine", ar: "بول أخضر", c: false },
+          { en: "Zero urination", ar: "انعدام التبول", c: false }
+        ],
+        expEn: "Menopause can cause frequency, urgency, dysuria, incontinence, and recurrent UTIs.",
+        expAr: "قد يسبب سن اليأس تكرار التبول والإلحاح وعسر التبول والسلس والتهابات متكررة."
+      },
+      {
+        qEn: "Why is regular medical follow-up important for women on HRT?",
+        qAr: "لماذا تُعد المتابعة الطبية المنتظمة مهمة للنساء على العلاج الهرموني التعويضي (HRT)؟",
+        options: [
+          { en: "To monitor adverse effects and assess treatment", ar: "لمراقبة الآثار الجانبية المحتملة والتقييم الطبي المنتظم", c: true },
+          { en: "To stop calcium intake", ar: "لإيقاف تناول الكالسيوم", c: false },
+          { en: "To start smoking", ar: "لبدء التدخين", c: false },
+          { en: "It is unnecessary", ar: "غير ضرورية", c: false }
+        ],
+        expEn: "Nurses educate women about HRT, possible adverse effects, and regular medical assessment.",
+        expAr: "تهدف المتابعة إلى مراقبة الآثار الجانبية وتقييم فعالية العلاج وسلامته."
+      },
+      {
+        qEn: "What is the sudden feeling of heat in the face, neck, and chest called?",
+        qAr: "ماذا يُسمى الشعور المفاجئ بالحرارة في الوجه والعنق والصدر؟",
+        options: [
+          { en: "Hot flushes", ar: "الهبات الساخنة", c: true },
+          { en: "Night sweats", ar: "التعرق الليلي", c: false },
+          { en: "Palpitations", ar: "الخفقان", c: false },
+          { en: "Dyspareunia", ar: "عسر الجماع", c: false }
+        ],
+        expEn: "Hot flushes are sudden feelings of heat in the face, neck, and chest.",
+        expAr: "الهبات الساخنة هي شعور مفاجئ بالحرارة في الوجه والعنق والصدر."
+      },
+      {
+        qEn: "Menopause results from the permanent loss of:",
+        qAr: "ينتج سن اليأس عن الفقدان الدائم لـ:",
+        options: [
+          { en: "Ovarian follicular activity", ar: "النشاط الجريبي للمبيض", c: true },
+          { en: "Pituitary gland", ar: "الغدة النخامية", c: false },
+          { en: "Adrenal cortex", ar: "قشرة الكظر", c: false },
+          { en: "Uterine muscle", ar: "عضلة الرحم", c: false }
+        ],
+        expEn: "Menopause is permanent cessation of menstruation due to loss of ovarian follicular activity.",
+        expAr: "يحدث سن اليأس بسبب الفقدان الدائم للنشاط الجريبي للمبيض."
+      },
+      {
+        qEn: "Which musculoskeletal symptom is common in menopause?",
+        qAr: "أي عرض عضلي هيكلي شائع في سن اليأس؟",
+        options: [
+          { en: "Joint and muscle pain / stiffness", ar: "آلام المفاصل والعضلات والتيبس", c: true },
+          { en: "Rapid height increase", ar: "زيادة سريعة في الطول", c: false },
+          { en: "Muscle hypertrophy", ar: "تضخم العضلات", c: false },
+          { en: "Bone thickening", ar: "زيادة سماكة العظام", c: false }
+        ],
+        expEn: "Joint soreness, stiffness, back pain, and muscle pain are common in menopause.",
+        expAr: "آلام وتيبس المفاصل وآلام الظهر والعضلات من الأعراض الشائعة."
+      },
+      {
+        qEn: "What is the role of emotional support in nursing care for menopause?",
+        qAr: "ما دور الدعم النفسي في الرعاية التمريضية لسن اليأس؟",
+        options: [
+          { en: "Encourage women to express concerns and provide support", ar: "تشجيع النساء على التعبير عن مخاوفهن وتقديم الدعم العاطفي", c: true },
+          { en: "Dismiss symptoms as imaginary", ar: "تجاهل الأعراض واعتبارها وهمية", c: false },
+          { en: "Isolate the patient", ar: "عزل المريضة", c: false },
+          { en: "Avoid education", ar: "تجنب التثقيف الصحي", c: false }
+        ],
+        expEn: "Nursing management emphasizes psychological support and open communication.",
+        expAr: "تشمل الرعاية التمريضية تقديم الدعم العاطفي وتشجيع التعبير عن المخاوف."
+      },
+      {
+        qEn: "Which sleep problem is frequently reported in menopause?",
+        qAr: "أي مشكلة نوم تُسجّل بشكل متكرر في سن اليأس؟",
+        options: [
+          { en: "Sleep disturbances and insomnia", ar: "اضطرابات النوم والأرق", c: true },
+          { en: "Narcolepsy only", ar: "النوم القهري فقط", c: false },
+          { en: "Coma", ar: "الغيبوبة", c: false },
+          { en: "Sleeping 18 hours a day", ar: "النوم 18 ساعة يومياً", c: false }
+        ],
+        expEn: "Sleep disturbances and insomnia are common vasomotor/psychological symptoms of menopause.",
+        expAr: "اضطرابات النوم والأرق من الأعراض الشائعة في سن اليأس."
+      }
+    ]
+  }
+];
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getStudentInfo() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { name: "", section: "" };
+  } catch (e) {
+    return { name: "", section: "" };
+  }
+}
+
+function saveStudentInfo() {
+  const name = document.getElementById("student-name").value.trim();
+  const section = document.getElementById("student-section").value.trim();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, section }));
+    document.getElementById("save-status").textContent = (name || section) ? "تم الحفظ تلقائياً ✓" : "";
+  } catch (e) {
+    document.getElementById("save-status").textContent = "";
+  }
+  updateStudentBanner();
+}
+
+function clearStudentInfo() {
+  document.getElementById("student-name").value = "";
+  document.getElementById("student-section").value = "";
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  document.getElementById("save-status").textContent = "تم مسح البيانات";
+  updateStudentBanner();
+}
+
+function loadStudentInfo() {
+  const info = getStudentInfo();
+  document.getElementById("student-name").value = info.name || "";
+  document.getElementById("student-section").value = info.section || "";
+  if (info.name || info.section) {
+    document.getElementById("save-status").textContent = "تم الحفظ تلقائياً ✓";
+  }
+  updateStudentBanner();
+}
+
+function updateStudentBanner() {
+  const info = getStudentInfo();
+  const banner = document.getElementById("student-banner");
+  const resultInfo = document.getElementById("result-student-info");
+  const parts = [];
+  if (info.name) parts.push(`الطالب: ${info.name}`);
+  if (info.section) parts.push(`الشعبة: ${info.section}`);
+  if (parts.length) {
+    const text = parts.join("  |  ");
+    banner.textContent = text;
+    banner.style.display = "block";
+    resultInfo.textContent = text;
+  } else {
+    banner.style.display = "none";
+    resultInfo.textContent = "";
+  }
+}
+
+let currentLecture = null;
+let currentQuestions = [];
+let userAnswers = {};
+let isSubmitted = false;
+
+function renderHub() {
+  const grid = document.getElementById("lecture-grid");
+  grid.innerHTML = "";
+  lecturesData.forEach(lec => {
+    const card = document.createElement("div");
+    card.className = "lec-card";
+    card.innerHTML = `
+      <div>
+        <div class="badge">${lec.badge}</div>
+        <h3>${lec.titleAr}</h3>
+        <div class="lec-en">${lec.titleEn}</div>
+        ${lec.note ? `<div class="lec-note">⚠️ ${lec.note}</div>` : ""}
+        <div class="lec-meta">25 سؤالاً متعدد الخيارات • ثنائي اللغة (EN / AR)</div>
+      </div>
+      <button class="btn" onclick="startQuiz(${lec.id})">بدء الاختبار | Start Quiz</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startQuiz(id) {
+  currentLecture = lecturesData.find(l => l.id === id);
+  if (!currentLecture) return;
+
+  currentQuestions = shuffle(currentLecture.questions).map(q => ({
+    ...q,
+    options: shuffle(q.options)
+  }));
+  userAnswers = {};
+  isSubmitted = false;
+
+  updateStudentBanner();
+  document.getElementById("hub-view").style.display = "none";
+  document.getElementById("quiz-view").style.display = "block";
+  document.getElementById("result-box").style.display = "none";
+  document.getElementById("submit-area").style.display = "flex";
+  document.getElementById("unanswered-warning").style.display = "none";
+  document.getElementById("active-title").textContent = `${currentLecture.badge}: ${currentLecture.titleAr}`;
+
+  renderQuestions();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+
+  currentQuestions.forEach((q, qIdx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `q-card-${qIdx}`;
+
+    const optsHtml = q.options.map((opt, oIdx) => `
+      <label class="option-label" id="lbl-${qIdx}-${oIdx}">
+        <input type="radio" name="q-${qIdx}" value="${oIdx}" onchange="selectOption(${qIdx}, ${oIdx})" />
+        <div class="opt-text">
+          <div class="opt-en">${opt.en}</div>
+          <div class="opt-ar">${opt.ar}</div>
+        </div>
+      </label>
+    `).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span>السؤال ${qIdx + 1} من ${currentQuestions.length}</span>
+        <span style="direction:ltr;">Question ${qIdx + 1}</span>
+      </div>
+      <div class="q-text-en">${q.qEn}</div>
+      <div class="q-text-ar">${q.qAr}</div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="explanation" id="exp-${qIdx}">
+        <div class="exp-en"><strong>Explanation:</strong> ${q.expEn}</div>
+        <div class="exp-ar"><strong>الشرح:</strong> ${q.expAr}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  if (isSubmitted) return;
+  userAnswers[qIdx] = oIdx;
+  const q = currentQuestions[qIdx];
+  q.options.forEach((_, idx) => {
+    const lbl = document.getElementById(`lbl-${qIdx}-${idx}`);
+    lbl.classList.toggle("selected", idx === oIdx);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = currentQuestions.length;
+  const answered = Object.keys(userAnswers).length;
+  const pct = total ? Math.round((answered / total) * 100) : 0;
+  document.getElementById("progress-fill").style.width = `${pct}%`;
+  document.getElementById("progress-text").textContent = `تمت الإجابة على ${answered} من ${total} سؤال (${pct}%)`;
+}
+
+function submitQuiz() {
+  if (isSubmitted) return;
+  const answered = Object.keys(userAnswers).length;
+  const total = currentQuestions.length;
+
+  if (answered < total) {
+    const warn = document.getElementById("unanswered-warning");
+    warn.textContent = `تنبيه: أجبت على ${answered} من أصل ${total} سؤالاً، وتم احتساب الأسئلة غير المجاب عليها كإجابة خاطئة.`;
+    warn.style.display = "block";
+  }
+
+  isSubmitted = true;
+  let score = 0;
+
+  currentQuestions.forEach((q, qIdx) => {
+    const chosenIdx = userAnswers[qIdx];
+    const inputs = document.querySelectorAll(`input[name="q-${qIdx}"]`);
+    inputs.forEach(inp => inp.disabled = true);
+
+    q.options.forEach((opt, oIdx) => {
+      const lbl = document.getElementById(`lbl-${qIdx}-${oIdx}`);
+      lbl.classList.remove("selected");
+      if (opt.c) {
+        lbl.classList.add("correct-ans");
+      } else if (chosenIdx === oIdx && !opt.c) {
+        lbl.classList.add("wrong-ans");
+      }
+    });
+
+    if (chosenIdx !== undefined && q.options[chosenIdx].c) {
+      score++;
+    }
+    document.getElementById(`exp-${qIdx}`).classList.add("show");
+  });
+
+  const pct = Math.round((score / total) * 100);
+  updateStudentBanner();
+  document.getElementById("score-num").textContent = `${score}/${total}`;
+  document.getElementById("score-pct").textContent = `${pct}%`;
+  document.getElementById("score-msg").textContent =
+    pct >= 85 ? "ممتاز جداً! أداء رائع 🌟" :
+    pct >= 70 ? "جيد جداً! أحسنت 👏" :
+    pct >= 50 ? "مقبول، راجع الشرح لتحسين درجتك 📖" :
+    "تحتاج لمراجعة المحاضرة وإعادة المحاولة 💪";
+  document.getElementById("score-detail").textContent =
+    `الإجابات الصحيحة: ${score} | الإجابات الخاطئة أو غير المجاب عنها: ${total - score}`;
+
+  document.getElementById("result-box").style.display = "block";
+  document.getElementById("submit-area").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function restartQuiz() {
+  if (currentLecture) startQuiz(currentLecture.id);
+}
+
+function goHome() {
+  document.getElementById("quiz-view").style.display = "none";
+  document.getElementById("hub-view").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderHub();
+loadStudentInfo();
+</script>
+</body>
+</html>
